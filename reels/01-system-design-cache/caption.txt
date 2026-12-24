@@ -1,0 +1,7 @@
+Comment CACHE and I will pin the cache checklist in the replies.
+
+System design caching explained simply: a Redis cache sits in front of your database and keeps hot answers in RAM, so repeat requests skip disk.
+
+This is the cache vs database idea that comes up in system design interviews again and again.
+
+#systemdesign #redis #backenddevelopment

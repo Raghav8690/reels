@@ -1,0 +1,7 @@
+Comment SCALE and I will pin the scaling checklist in the replies.
+
+Load balancer explained with one database bottleneck: 10 servers still queue at 1 database until read replicas share the read load.
+
+Horizontal scaling only works when you scale the bottleneck first. Classic system design interview trap.
+
+#systemdesign #loadbalancer #backenddevelopment

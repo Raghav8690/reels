@@ -1,0 +1,25 @@
+Your database is working 10,000 times harder than it needs to.
+And you're probably the reason.
+Imagine answering the same question 10,000 times a day.
+That's not a database.
+That's me in a standup meeting!
+Here's what's actually happening.
+10,000 users request the same profile.
+Without caching?
+Your database keeps doing the same work again and again.
+Every request hits the database.
+The database fetches the data.
+And if it needs disk access, that's extra latency.
+Now, put Redis in front of it.
+Redis stores frequently accessed data in RAM.
+First request? Cache MISS.
+Fetch from the database and store it in Redis.
+Next request? Cache HIT.
+The data comes straight from memory.
+Your database gets a break.
+Your response gets faster.
+And that's the magic of caching!
+Remember this: Don't make your database remember the same answer 10,000 times.
+Let Redis do the remembering.
+Follow for more backend concepts explained without the boring textbook lecture.
+And comment CACHE if you want more!

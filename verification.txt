@@ -1,0 +1,378 @@
+
+===== 01-system-design-cache HOOKS =====
+$ python3 tools/hookscore.py reels/01-system-design-cache/hooks.txt
+
+HOOK RANKING
+==============================================================================
+->  81.4 STRONG  Stop querying your database 10,000 times daily.
+        weakest: STAKES (70)
+    52.2 OK      Nobody tells you caching is just avoiding repeat work.
+        weakest: SPECIFICITY (15)
+    48.6 WEAK    Your database is not slow. It is doing repeat work.
+        weakest: SPECIFICITY (15)
+
+Shoot the top one. If the top one is under 50, none of these are the hook.
+
+
+
+===== 01-system-design-cache BEATS =====
+$ python3 tools/beats.py reels/01-system-design-cache/script.txt --target 28 --wpm 165
+
+BEAT SHEET  ·  77 words  ·  ~28.0s at 165.0 wpm  ·  target 28.0s
+========================================================================
+  0:00.0   2.5s  HOOK    Stop querying your database 10,000 times daily.
+  0:02.5   2.2s          Like me, repeating myself in standup.
+  0:04.7   2.5s          Serious part. Watch where your requests go.
+  0:07.3   3.3s          One user loads a profile. The database reads disk.
+  0:10.6   3.3s          10,000 users load it. Disk reads it 10,000 times.
+  0:13.8   1.8s  MID     Now add Redis in front.
+  0:15.6   2.2s          Redis keeps hot answers in RAM.
+  0:17.8   2.9s          First request checks Redis. Miss goes to database.
+  0:20.7   2.2s          Next 9,999 requests never touch disk.
+  0:22.9   1.8s          Milliseconds, not seconds. That's caching.
+  0:24.7   1.4s          Cache remembers. Database verifies.
+  0:26.2   1.8s  CTA     Comment CACHE. Save your database.
+------------------------------------------------------------------------
+  - Loops: the last beat repeats "database" from the hook. Second watches are free reach.
+  - Length is on target (28.0s against 28.0s).
+
+
+
+===== 01-system-design-cache CAPTION =====
+$ python3 tools/caption.py reels/01-system-design-cache/caption.txt --keywords system design caching,Redis cache,system design interviews
+
+CAPTION LINT  ·  347 / 2200 chars  ·  3 hashtags  ·  1 ask(s)
+==============================================================
+
+  WHAT THE FEED SHOWS
+  +------------------------------------------------------+
+  | Comment CACHE and I will pin the cache checklist in  |
+  | the replies.                                         |
+  |                                                      |
+  | System design caching explained simply: a Redis      |
+  | cache sits                                           |
+  +-------------------------------------------- ... more +
+
+  PASS  LENGTH            347 / 2200 characters
+  PASS  FIRST LINE        64 characters, lands whole
+  PASS  HOOK IS CONCRETE  1 number(s) or name(s) in the visible window
+  PASS  HASHTAGS          3 tag(s): #systemdesign #redis #backenddevelopment
+  PASS  TAG PLACEMENT     tags are below the fold
+  PASS  LINKS             no dead links in the body
+  PASS  ONE ASK           one call to action: comment a keyword
+  PASS  EMOJI             0 emoji, 0.0 per 100 characters
+  PASS  SEARCH TERMS      3/3 present, 2 in the visible window
+--------------------------------------------------------------
+  VERDICT  READY
+
+
+
+===== 01-system-design-cache HUMANIZE =====
+$ python3 tools/humanize.py reels/01-system-design-cache/script.txt --report
+Stop querying your database 10,000 times daily.
+Like me, repeating myself in standup.
+Serious part. Watch where your requests go.
+One user loads a profile. The database reads disk.
+10,000 users load it. Disk reads it 10,000 times.
+Now add Redis in front.
+Redis keeps hot answers in RAM.
+First request checks Redis. Miss goes to database.
+Next 9,999 requests never touch disk.
+Milliseconds, not seconds. That's caching.
+Cache remembers. Database verifies.
+Comment CACHE. Save your database.
+
+HUMANIZE REPORT
+---------------
+0 machine artefacts removed, 1 structural tells flagged for rewrite
+
+4. STRUCTURAL TELLS  (not auto-fixed - rewrite these yourself)
+--------------------------------------------------------------
+   14x  Uniform sentence length (variation 0.24)
+        Break one sentence in half. Let another run long. Machines write even.
+
+
+
+===== 02-system-design-scaling HOOKS =====
+$ python3 tools/hookscore.py reels/02-system-design-scaling/hooks.txt
+
+HOOK RANKING
+==============================================================================
+-> 100.0 STRONG  Stop scaling 10 servers. Scale your bottleneck instead.
+        weakest: LENGTH (100)
+    87.0 STRONG  Nobody tells you a viral Friday kills one database.
+        weakest: SPECIFICITY (75)
+    81.4 STRONG  10 servers won't save your one dying database.
+        weakest: STAKES (70)
+
+Shoot the top one. If the top one is under 50, none of these are the hook.
+
+
+
+===== 02-system-design-scaling BEATS =====
+$ python3 tools/beats.py reels/02-system-design-scaling/script.txt --target 28 --wpm 165
+
+BEAT SHEET  ·  78 words  ·  ~28.4s at 165.0 wpm  ·  target 28.0s
+========================================================================
+  0:00.0   1.4s  HOOK    Stop scaling 10 servers.
+  0:01.4   1.4s  HOOK    Scale your bottleneck instead.
+  0:02.9   1.8s          One server handles Monday fine.
+  0:04.7   2.5s          Friday goes viral. Traffic jumps 100 times.
+  0:07.3   4.0s          You add 10 servers. Load balancer spreads users across all 10.
+  0:11.3   2.5s          But all 10 queue at 1 database.
+  0:13.8   2.9s  MID     Like my bills queueing up: electricity, water, internet.
+  0:16.7   2.5s          Now that 1 database is the bottleneck.
+  0:19.3   2.9s          So add 5 read replicas. Copies answer reads.
+  0:22.2   1.8s          Original database handles writes alone.
+  0:24.0   2.5s          Now 10 servers read from 5 copies.
+  0:26.6   1.8s  CTA     Comment SCALE before scaling servers.
+------------------------------------------------------------------------
+  - Loops: the last beat repeats "scaling, servers" from the hook. Second watches are free reach.
+  - Length is on target (28.4s against 28.0s).
+
+
+
+===== 02-system-design-scaling CAPTION =====
+$ python3 tools/caption.py reels/02-system-design-scaling/caption.txt --keywords load balancer,system design interview,horizontal scaling
+
+CAPTION LINT  ·  354 / 2200 chars  ·  3 hashtags  ·  1 ask(s)
+==============================================================
+
+  WHAT THE FEED SHOWS
+  +------------------------------------------------------+
+  | Comment SCALE and I will pin the scaling checklist   |
+  | in the replies.                                      |
+  |                                                      |
+  | Load balancer explained with one database            |
+  | bottleneck: 10                                       |
+  +-------------------------------------------- ... more +
+
+  PASS  LENGTH            354 / 2200 characters
+  PASS  FIRST LINE        66 characters, lands whole
+  PASS  HOOK IS CONCRETE  1 number(s) or name(s) in the visible window
+  PASS  HASHTAGS          3 tag(s): #systemdesign #loadbalancer #backenddevelopment
+  PASS  TAG PLACEMENT     tags are below the fold
+  PASS  LINKS             no dead links in the body
+  PASS  ONE ASK           one call to action: comment a keyword
+  PASS  EMOJI             0 emoji, 0.0 per 100 characters
+  PASS  SEARCH TERMS      3/3 present, 1 in the visible window
+--------------------------------------------------------------
+  VERDICT  READY
+
+
+
+===== 02-system-design-scaling HUMANIZE =====
+$ python3 tools/humanize.py reels/02-system-design-scaling/script.txt --report
+Stop scaling 10 servers.
+Scale your bottleneck instead.
+One server handles Monday fine.
+Friday goes viral. Traffic jumps 100 times.
+You add 10 servers. Load balancer spreads users across all 10.
+But all 10 queue at 1 database.
+Like my bills queueing up: electricity, water, internet.
+Now that 1 database is the bottleneck.
+So add 5 read replicas. Copies answer reads.
+Original database handles writes alone.
+Now 10 servers read from 5 copies.
+Comment SCALE before scaling servers.
+
+HUMANIZE REPORT
+---------------
+0 machine artefacts removed, 1 structural tells flagged for rewrite
+
+4. STRUCTURAL TELLS  (not auto-fixed - rewrite these yourself)
+--------------------------------------------------------------
+   15x  Uniform sentence length (variation 0.30)
+        Break one sentence in half. Let another run long. Machines write even.
+
+
+
+===== 03-standup-boss-literal HOOKS =====
+$ python3 tools/hookscore.py reels/03-standup-boss-literal/hooks.txt
+
+HOOK RANKING
+==============================================================================
+->  84.4 STRONG  Never take your boss literally at 9:00. I went home.
+        weakest: STAKES (70)
+    84.4 STRONG  Stop taking your boss literally. I went home at 9:00.
+        weakest: STAKES (70)
+    75.9 STRONG  I got a written warning for having a great day at 9:00.
+        weakest: STAKES (70)
+
+Shoot the top one. If the top one is under 50, none of these are the hook.
+
+
+
+===== 03-standup-boss-literal BEATS =====
+$ python3 tools/beats.py reels/03-standup-boss-literal/script.txt --target 28 --wpm 185
+
+BEAT SHEET  ·  91 words  ·  ~29.5s at 185.0 wpm  ·  target 28.0s
+========================================================================
+  0:00.0   2.6s  HOOK    Never take your boss literally at 9:00.
+  0:02.6   2.3s          Monday, he said, "Have a great day."
+  0:04.9   2.3s          So I went home by 9:05.
+  0:07.1   1.3s          Apparently Monday-me misunderstood him.
+  0:08.4   2.9s          On Tuesday, he said, "We are like family here."
+  0:11.3   2.6s          I asked for emotional support and financial assistance.
+  0:13.9   2.6s  MID     HR joined our family meeting at 10:00.
+  0:16.5   1.9s          HR gave me a written warning.
+  0:18.5   2.9s          Wednesday he said, "Dress for the job you want."
+  0:21.4   1.6s          I came dressed as Batman.
+  0:23.0   2.3s          HR asked why I was fighting crime.
+  0:25.3   2.3s          I said nobody answers emails here anyway.
+  0:27.6   1.9s  CTA     Great day. Home. Boss furious, literally.
+------------------------------------------------------------------------
+  - Loops: the last beat repeats "boss, literally" from the hook. Second watches are free reach.
+  - Length is on target (29.5s against 28.0s).
+
+
+
+===== 03-standup-boss-literal CAPTION =====
+$ python3 tools/caption.py reels/03-standup-boss-literal/caption.txt --keywords standup comedy,boss jokes,office humor
+
+CAPTION LINT  ·  302 / 2200 chars  ·  3 hashtags  ·  1 ask(s)
+==============================================================
+
+  WHAT THE FEED SHOWS
+  +------------------------------------------------------+
+  | Which boss line have you taken literally? Tell me    |
+  | yours below.                                         |
+  |                                                      |
+  | Monday was a great day at home. Tuesday we became    |
+  | family. Wed                                          |
+  +-------------------------------------------- ... more +
+
+  PASS  LENGTH            302 / 2200 characters
+  PASS  FIRST LINE        62 characters, lands whole
+  PASS  HOOK IS CONCRETE  3 number(s) or name(s) in the visible window
+  PASS  HASHTAGS          3 tag(s): #standupcomedy #officehumor #workhumor
+  PASS  TAG PLACEMENT     tags are below the fold
+  PASS  LINKS             no dead links in the body
+  PASS  ONE ASK           one call to action: answer a question
+  PASS  EMOJI             0 emoji, 0.0 per 100 characters
+  PASS  SEARCH TERMS      3/3 present, 0 in the visible window
+--------------------------------------------------------------
+  VERDICT  READY
+
+
+
+===== 03-standup-boss-literal HUMANIZE =====
+$ python3 tools/humanize.py reels/03-standup-boss-literal/script.txt --report
+Never take your boss literally at 9:00.
+Monday, he said, "Have a great day."
+So I went home by 9:05.
+Apparently Monday-me misunderstood him.
+On Tuesday, he said, "We are like family here."
+I asked for emotional support and financial assistance.
+HR joined our family meeting at 10:00.
+HR gave me a written warning.
+Wednesday he said, "Dress for the job you want."
+I came dressed as Batman.
+HR asked why I was fighting crime.
+I said nobody answers emails here anyway.
+Great day. Home. Boss furious, literally.
+
+HUMANIZE REPORT
+---------------
+0 machine artefacts removed, 1 structural tells flagged for rewrite
+
+4. STRUCTURAL TELLS  (not auto-fixed - rewrite these yourself)
+--------------------------------------------------------------
+   13x  Uniform sentence length (variation 0.26)
+        Break one sentence in half. Let another run long. Machines write even.
+
+
+
+===== 04-standup-job-hunt HOOKS =====
+$ python3 tools/hookscore.py reels/04-standup-job-hunt/hooks.txt
+
+HOOK RANKING
+==============================================================================
+->  80.0 STRONG  Stop paying three companies chasing you: electricity, water...
+        weakest: STAKES (70)
+    77.2 STRONG  I asked for a raise at 9am. Three companies still chase me.
+        weakest: STAKES (70)
+    51.8 OK      Three companies are after me: electricity, water, internet.
+        weakest: STAKES (20)
+
+Shoot the top one. If the top one is under 50, none of these are the hook.
+
+
+
+===== 04-standup-job-hunt BEATS =====
+$ python3 tools/beats.py reels/04-standup-job-hunt/script.txt --target 28 --wpm 185
+
+BEAT SHEET  ·  85 words  ·  ~27.6s at 185.0 wpm  ·  target 28.0s
+========================================================================
+  0:00.0   1.9s  HOOK    Stop paying 3 companies chasing you.
+  0:01.9   1.0s  HOOK    Electricity, water, internet.
+  0:02.9   2.3s          Yes, that's me asking for a raise.
+  0:05.2   3.2s          My boss asked why I was late at 9:00.
+  0:08.4   1.9s          I said, "School zone. Drive slowly."
+  0:10.4   2.3s          My alarm snoozed itself out of solidarity.
+  0:12.7   2.3s  MID     He drove me to HR himself. Slowly.
+  0:14.9   2.6s          That evening, I applied as a professional sleeper.
+  0:17.5   1.6s          Interviewer asked, "Your biggest strength?"
+  0:19.1   3.2s          I said, "I can do this with my eyes closed."
+  0:22.4   1.6s          I slept through round 2.
+  0:24.0   1.9s          They offered a pillow. I accepted.
+  0:25.9   1.6s  CTA     3 companies. Still chasing me.
+------------------------------------------------------------------------
+  - Loops: the last beat repeats "3, chasing, companies" from the hook. Second watches are free reach.
+  - Length is on target (27.6s against 28.0s).
+
+
+
+===== 04-standup-job-hunt CAPTION =====
+$ python3 tools/caption.py reels/04-standup-job-hunt/caption.txt --keywords standup comedy,asking for a raise,professional sleeper
+
+CAPTION LINT  ·  333 / 2200 chars  ·  3 hashtags  ·  1 ask(s)
+==============================================================
+
+  WHAT THE FEED SHOWS
+  +------------------------------------------------------+
+  | Tell me below: which of my 3 companies chases you    |
+  | hardest?                                             |
+  |                                                      |
+  | Three companies are after me: electricity, water,    |
+  | and internet. T                                      |
+  +-------------------------------------------- ... more +
+
+  PASS  LENGTH            333 / 2200 characters
+  PASS  FIRST LINE        58 characters, lands whole
+  PASS  HOOK IS CONCRETE  1 number(s) or name(s) in the visible window
+  PASS  HASHTAGS          3 tag(s): #standupcomedy #officehumor #relatablecomedy
+  PASS  TAG PLACEMENT     tags are below the fold
+  PASS  LINKS             no dead links in the body
+  PASS  ONE ASK           one call to action: answer a question
+  PASS  EMOJI             0 emoji, 0.0 per 100 characters
+  PASS  SEARCH TERMS      3/3 present, 0 in the visible window
+--------------------------------------------------------------
+  VERDICT  READY
+
+
+
+===== 04-standup-job-hunt HUMANIZE =====
+$ python3 tools/humanize.py reels/04-standup-job-hunt/script.txt --report
+Stop paying 3 companies chasing you.
+Electricity, water, internet.
+Yes, that's me asking for a raise.
+My boss asked why I was late at 9:00.
+I said, "School zone. Drive slowly."
+My alarm snoozed itself out of solidarity.
+He drove me to HR himself. Slowly.
+That evening, I applied as a professional sleeper.
+Interviewer asked, "Your biggest strength?"
+I said, "I can do this with my eyes closed."
+I slept through round 2.
+They offered a pillow. I accepted.
+3 companies. Still chasing me.
+
+HUMANIZE REPORT
+---------------
+0 machine artefacts removed, 0 structural tells flagged for rewrite
+
+CLEAN
+-----
+  Nothing to strip.
+

@@ -1,0 +1,3 @@
+Stop scaling 10 servers. Scale your bottleneck instead.
+Nobody tells you a viral Friday kills one database.
+10 servers won't save your one dying database.

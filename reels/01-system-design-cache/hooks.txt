@@ -1,0 +1,3 @@
+Stop querying your database 10,000 times daily.
+Nobody tells you caching is just avoiding repeat work.
+Your database is not slow. It is doing repeat work.

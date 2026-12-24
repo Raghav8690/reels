@@ -1,0 +1,25 @@
+Your app is slow? Stop adding more servers!
+You're probably scaling the wrong thing.
+Imagine your app is running perfectly on one server.
+Then Friday hits.
+Your traffic suddenly jumps 100 times!
+You panic.
+Add 10 more servers.
+Your load balancer distributes traffic across all 10.
+Looks like you've solved it, right?
+WRONG!
+Because all 10 servers are still waiting for ONE database.
+It's like 10 people standing in one queue.
+Just like my bills waiting for salary day!
+Your database is now the bottleneck.
+So instead of blindly adding more application servers...
+Add read replicas!
+These are copies of your primary database.
+Read requests go to the replicas.
+Write requests go to the primary database.
+Now your reads are distributed across multiple databases
+instead of crushing one.
+Remember: Don't scale what's easy to scale.
+Scale what's slowing you down.
+That's how you think like a system design engineer.
+Comment SCALE and follow for more real-world system design concepts!
