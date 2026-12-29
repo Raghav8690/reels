@@ -33,7 +33,7 @@ values = np.array([emotions[name] for _, name in cues])
 blinks = [1.85, 4.47, 8.98, 11.9, 14.34, 17.55, 20.74, 24.9, 28.33,
           31.29, 33.84, 36.96, 39.48, 41.8, 43.22, 46.69, 49.7, 52, 53.39]
 
-def face(tile, t, level, roundness):
+def face(tile, t, level, roundness, times=times, values=values, blinks=blinks):
     i = bisect_right(times, t+.10)-1
     u = min(1, (t+.10-times[i])/.22)
     k = u*u*(3-2*u)
@@ -83,9 +83,10 @@ def scene():
     d.polygon([(296,385),(412,322),(429,332),(421,402),(381,444),(321,423)],fill=skin)
     return stage,tile
 
-def render(preview=False):
+def render(preview=False, folder=folder, performer=None):
     track,infos,mouth = load_performance(folder,(folder/"script.txt").read_text().splitlines(),FPS)
     stage,tile = scene()
+    actor = performer(stage, tile) if performer else None
     phrases = [p for info in infos for p in info["phrases"]]
     starts = [t for t,_ in phrases]
     captions = [stage_caption(s, s.endswith("!") or s=="hamesha").resize((934,260),Image.Resampling.LANCZOS) for _,s in phrases]
@@ -102,13 +103,17 @@ def render(preview=False):
     def frame(n):
         t = n/FPS
         img = stage.copy()
-        img.paste(face(tile,t,min(1,mouth[n]*1.15),low[n]),(350,365))
+        level = min(1,mouth[n]*1.15)
+        if actor:
+            actor.draw(img,t,level,low[n])
+        else:
+            img.paste(face(tile,t,level,low[n]),(350,365))
         cap = captions[bisect_right(starts,t)-1]
         img.paste(cap,(73,1230),cap)
         return img.crop((57,0,1023,1717))
     if preview:
         grid=Image.new('RGB',(1200,1066))
-        for j,t in enumerate([.7,10,13.67,19.6,27.86,29.6,38,57.7]):
+        for j,t in enumerate(actor.samples if actor else [.7,10,13.67,19.6,27.86,29.6,38,57.7]):
             grid.paste(frame(round(t*FPS)).resize((300,533)),(j%4*300,j//4*533))
         grid.save('/tmp/lala-preview.png')
         return

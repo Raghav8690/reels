@@ -1,0 +1,51 @@
+1
+00:00:00,000 --> 00:00:01,540
+Bhai, Lala Company mein
+
+2
+00:00:01,540 --> 00:00:03,340
+boss salary toh aise deta hai,
+
+3
+00:00:03,340 --> 00:00:04,450
+jaise main uske
+
+4
+00:00:04,450 --> 00:00:06,000
+baap ka naukar hoon.
+
+5
+00:00:06,000 --> 00:00:07,500
+Aur kaam itna karata hai,
+
+6
+00:00:07,500 --> 00:00:08,170
+jaise mere
+
+7
+00:00:08,170 --> 00:00:10,650
+baap ki hi company hai!
+
+8
+00:00:10,650 --> 00:00:12,580
+Saala salary jhaat bhar,
+
+9
+00:00:12,580 --> 00:00:14,360
+aur kaam raat bhar!
+
+10
+00:00:14,360 --> 00:00:16,520
+Thuu hai aisi job par!
+
+11
+00:00:16,520 --> 00:00:17,940
+Roz aisa soch ke
+
+12
+00:00:17,940 --> 00:00:20,020
+next day kaam pe jaata hoon.
+
+13
+00:00:20,020 --> 00:00:22,000
+EMI bhi toh bharni hai.
