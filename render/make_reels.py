@@ -1,8 +1,6 @@
 #!/usr/bin/env python3
-"""Programmatic animated reels: PIL stick-man (hoodie / formal outfits) + edge-tts voice.
-Usage: python3 render/make_reels.py --reel 01 [--preview] [--skip-tts]
-Env: PYTHONPATH=.bin/pylib  (edge-tts), ffmpeg at ./.bin/ffmpeg
-"""
+"""Animated reels with recorded stand-up performances or offline Piper narration."""
+from functools import lru_cache
 import argparse, asyncio, json, math, os, subprocess, sys, textwrap
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", ".bin", "pylib"))
 from PIL import Image, ImageDraw, ImageFont
@@ -15,6 +13,7 @@ FONT_R = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 W, H, FPS = 1080, 1920, 30
 
 # ---------- fonts / text ----------
+@lru_cache(maxsize=96)
 def font(sz, bold=True):
     return ImageFont.truetype(FONT_B if bold else FONT_R, sz)
 
@@ -52,6 +51,27 @@ def card_image(text, maxw=920):
         d.text((maxw / 2, y), l, font=f, fill=(255, 255, 255, 255), anchor="ma")
         y += lh
     return img
+
+def stage_caption(text, accent):
+    """One phrase at a time above the stage, with a contrasting punchline."""
+    canvas = Image.new("RGBA", (W, 300))
+    d = ImageDraw.Draw(canvas)
+    words = text.split()
+    for size in range(92, 43, -2):
+        f = font(size)
+        if d.textlength(text, font=f) <= 874:
+            rows = [text]
+            break
+        splits = [(" ".join(words[:i]), " ".join(words[i:])) for i in range(1, len(words))]
+        rows = min(splits, key=lambda pair: max(d.textlength(w, font=f) for w in pair))
+        if all(d.textlength(w, font=f) <= 874 for w in rows):
+            break
+    for i, row in enumerate(rows):
+        y = 150 + (i - (len(rows)-1)/2) * size * 1.19
+        color = "#ffda56" if accent else "#fffaf2"
+        d.text((W//2, y+7), row, anchor="mm", font=f, fill="#1e1017", stroke_width=9, stroke_fill="#1e1017")
+        d.text((W//2, y), row, anchor="mm", font=f, fill=color, stroke_width=7, stroke_fill="#1e1017")
+    return canvas
 
 def caption_image(text):
     f = fit_font(text, 960, 46, 34)
@@ -145,6 +165,11 @@ def draw_character(img, cx, by, s=1.0, outfit="hoodie", pose="wave", expr="smirk
     hands = poses.get(pose, poses["down"]); elbs = elbows.get(pose, elbows["down"])
     if pose == "plead":
         hands = ((-24, -318), (24, -318))
+    if pose == "carry":
+        d.rounded_rectangle([pt(-88, -360), pt(88, -240)], radius=32,
+                            fill="#eff6ff", outline="#1e293b", width=7)
+        d.rounded_rectangle([pt(-75, -347), pt(75, -253)], radius=24,
+                            outline="#93c5fd", width=4)
     for (sx, sy), (ex, ey), (hx, hy) in [((-68, -418), elbs[0], hands[0]), ((68, -418), elbs[1], hands[1])]:
         d.line([pt(sx, sy), pt(ex, ey), pt(hx, hy)], fill=sleeve, width=int(23 * s), joint="curve")
         hx2, hy2 = pt(hx, hy)
@@ -203,7 +228,11 @@ def draw_character(img, cx, by, s=1.0, outfit="hoodie", pose="wave", expr="smirk
                 d.arc([ex - r * 0.16, ey - r * 0.38, ex + r * 0.16, ey - r * 0.12], 200, 340, fill=(0, 0, 0, 255), width=max(3, int(5 * s)))
     # mouth
     my = hcy + r * 0.38
-    if expr == "shock":
+    if talking is not True and talking > 0:
+        o = (0.04 + 0.19 * talking) * r
+        width = r * (0.13 if expr == "shock" else 0.2)
+        d.ellipse([hcx-width, my-o*.4, hcx+width, my+o*.6], fill=(120,20,20), outline="black", width=3)
+    elif expr == "shock" and talking:
         d.ellipse([hcx - r * 0.14, my - r * 0.06, hcx + r * 0.14, my + r * 0.22], fill=(0, 0, 0, 255))
     elif talking and expr in ("smirk", "happy", "angry", "serious"):
         o = (abs(math.sin(t * 11)) * 0.10 + 0.02) * r
@@ -346,13 +375,11 @@ def draw_audience(d, t):
             if i % 3 != 2:  # hair cap
                 d.pieslice([cx - r, cy - r, cx + r, cy + r * 0.30], 180, 360, fill=(35, 24, 18, 255) if dark > 0.8 else (22, 16, 14, 255))
 
-def draw_scene(img, reel, beat, t, local, local_sec=0.0, prev_main=None, laughing=False):
+def draw_scene(img, reel, beat, t, local, local_sec=0.0, prev_main=None, laughing=False, speech=None, guest=False, bills=3):
     d = ImageDraw.Draw(img, "RGBA")
     card, outfit, pose, expr, scene, chars = beat
     is_stage = isinstance(reel, str) and reel[:2] in ("03", "04")
-    if is_stage:
-        draw_stage(d, t)
-    else:
+    if not is_stage:
         # floor
         d.rectangle([0, 1380, W, H], fill=(0, 0, 0, 28))
         d.line([0, 1380, W, 1380], fill=(0, 0, 0, 255), width=4)
@@ -433,13 +460,15 @@ def draw_scene(img, reel, beat, t, local, local_sec=0.0, prev_main=None, laughin
         # door at right + clock, character walks right during beat
         d.rounded_rectangle([790, 640, 990, 1380], radius=14, fill=(180, 83, 9, 255), outline=(17, 24, 39), width=8)
         d.ellipse([940, 1000, 975, 1035], fill=(254, 240, 138), outline=(17, 24, 39), width=5)
-        clock_face(d, 230, 760, 120, 9, 5, label="9:05")
-    elif scene == "warning":
-        d.rounded_rectangle([330, 620, 750, 980], radius=16, fill=(255, 255, 255, 255), outline=(17, 24, 39), width=7)
-        d.text((540, 730), "WARNING", font=font(64), fill=(220, 38, 38), anchor="mm")
-        for i in range(3):
-            d.line([380, 820 + i * 48, 700, 820 + i * 48], fill=(107, 114, 128), width=9)
-        d.text((540, 1080), "IN WRITING", font=font(40), fill=(17, 24, 39), anchor="mm")
+        if card == "9:05 AM!":
+            clock_face(d, 230, 760, 120, 9, 5, label="9:05")
+    elif scene in ("warning", "apply"):
+        warning = scene == "warning"
+        d.rounded_rectangle([518, 600, 982, 935], radius=20, fill="white", outline="#111827", width=8)
+        d.text((750, 665), "HR" if warning else "JOB APPLICATION", font=font(39), anchor="mm", fill="#111827")
+        d.line((552, 718, 945, 718), width=5, fill="#94a3b8")
+        for i, label in enumerate(("WRITTEN", "WARNING") if warning else ("PROFESSIONAL", "SLEEPER")):
+            d.text((750, 780+72*i), label, font=font(48), anchor="mm", fill="#b91c1c" if warning else "#1d4ed8")
     elif scene == "schoolzone":
         pts = []
         for k in range(5):
@@ -463,21 +492,11 @@ def draw_scene(img, reel, beat, t, local, local_sec=0.0, prev_main=None, laughin
             d.ellipse([cx + wx - 62, 1355, cx + wx + 62, 1479], fill=(17, 24, 39, 255))
             d.ellipse([cx + wx - 24, 1393, cx + wx + 24, 1441], fill=(209, 213, 219, 255))
         d.text((540, 980), "SLOWLY...", font=font(52), fill=(17, 24, 39), anchor="mm")
-    elif scene == "apply":
-        d.rounded_rectangle([300, 640, 780, 1080], radius=18, fill=(255, 255, 255, 255), outline=(17, 24, 39), width=7)
-        d.text((540, 720), "JOB APPLICATION", font=fit_font("JOB APPLICATION", 440, 48), anchor="mm", fill=(17, 24, 39))
-        d.text((540, 830), "PROFESSIONAL", font=font(56), anchor="mm", fill=(37, 99, 235))
-        d.text((540, 905), "SLEEPER", font=font(56), anchor="mm", fill=(37, 99, 235))
-        for i in range(2):
-            d.line([360, 990 + i * 44, 720, 990 + i * 44], fill=(107, 114, 128), width=8)
     elif scene == "sleepdesk":
         d.rounded_rectangle([280, 1180, 800, 1280], radius=14, fill=(180, 83, 9, 255), outline=(17, 24, 39), width=7)
         for lx in (320, 740):
             d.rectangle([lx, 1280, lx + 36, 1420], fill=(120, 53, 15, 255))
-        if pose == "carry":
-            d.ellipse([470, 1120, 640, 1210], fill=(191, 219, 254, 255), outline=(17, 24, 39), width=6)
-            d.line([500, 1180, 610, 1180], fill=(59, 130, 246), width=6)
-        else:
+        if pose != "carry":
             for i, (zx, zy, zs) in enumerate([(760, 760, 54), (840, 650, 72), (940, 540, 92)]):
                 d.text((zx, zy + math.sin(t * 2 + i) * 10), "Z", font=font(zs), fill=(37, 99, 235), anchor="mm")
     elif scene == "interview":
@@ -487,17 +506,21 @@ def draw_scene(img, reel, beat, t, local, local_sec=0.0, prev_main=None, laughin
         if isinstance(ch, tuple) and len(ch) == 5:
             o, cx, by, sc, fc = ch
             p2, e2 = ("point", "angry") if o == "boss" else ("present", "serious")
-            draw_character(img, cx, by - 40, sc, o, p2, e2, t, fc)
+            draw_character(img, cx, by - 40, sc, o, p2, e2, t, fc, True if speech is None else speech if guest else 0)
         else:
             cx, by, sc, fc = ch
+            if scene in ("apply", "warning"):
+                cx, sc = 285, 1.15
+            if scene == "slowwalk":
+                cx += int(local * 160)
             if scene == "door":
-                cx = int(cx + local * 320)
+                cx = 842 if card == "9:05 AM!" else int(cx + local * 302)
             if prev_main and local_sec < 0.5:
                 k = smoothstep(local_sec / 0.5)
                 pcx, pby, psc = prev_main
                 cx = int(pcx + (cx - pcx) * k); by = int(pby + (by - pby) * k); sc = psc + (sc - psc) * k
             sway = int(math.sin(t * 1.8) * 7)
-            draw_character(img, cx + sway, by, sc, outfit, pose, "happy" if laughing else expr, t, fc)
+            draw_character(img, cx + sway, by, sc, outfit, pose, "happy" if laughing else expr, t, fc, True if speech is None else 0 if guest else speech)
     if laughing:  # HA HA burst + shaking main char is handled by happy expr; burst on top right
         bx, byy = 828, 560 + int(math.sin(t * 10) * 8)
         pts = []
@@ -507,12 +530,13 @@ def draw_scene(img, reel, beat, t, local, local_sec=0.0, prev_main=None, laughin
             pts.append((bx + rr * math.cos(a), byy + rr * 0.72 * math.sin(a)))
         d.polygon(pts, fill=(250, 204, 21, 255), outline=(220, 38, 38), width=8)
         d.text((bx, byy), "HA HA!", font=font(58), fill=(220, 38, 38), anchor="mm")
-    if scene == "billschase":  # envelopes fly IN FRONT of the character
+    if scene == "billschase":
         d2 = ImageDraw.Draw(img, "RGBA")
         for i, lab in enumerate(["ELECTRICITY", "WATER", "INTERNET"]):
-            a = t * 1.4 + i * 2.1
-            cx = 540 + int(math.cos(a) * 360); cy = 830 + int(math.sin(a * 1.3) * 110)
-            envelope(d2, cx, cy, lab, t)
+            if i < bills:
+                cx = (215, 865, 222)[i] + int(math.cos(t*2+i)*30)
+                cy = (725, 820, 1040)[i] + int(math.sin(t*2+i)*28)
+                envelope(d2, cx, cy, lab, t)
     if is_stage:  # mic stand + live audience in the foreground
         draw_mic(d)
         draw_audience(d, t)
@@ -620,15 +644,27 @@ def render(reel_name, preview=False):
     spec = REELS[reel_name]
     lines = [l.strip() for l in open(os.path.join(ROOT, "reels", reel_name, "script.txt")) if l.strip()]
     assert len(lines) == len(spec["beats"]), (len(lines), len(spec["beats"]))
-    audio, infos = build_audio(reel_name, spec, lines)
+    stage = spec.get("stage", False)
+    if stage:
+        from performance import load_performance
+        audio, infos, mouth = load_performance(os.path.join(ROOT, "reels", reel_name), lines, FPS)
+    else:
+        audio, infos = build_audio(reel_name, spec, lines)
     durs = [inf["dur"] for inf in infos]
     total = sum(durs)
     print(f"{reel_name}: audio {total:.1f}s, beats {[round(d,1) for d in durs]}")
     starts = [0]
     for d in durs: starts.append(starts[-1] + d)
-    cards = [card_image(b[0]) for b in spec["beats"]]
-    caps = [caption_image(l.strip('"')) for l in lines]
-    bg = spec["bg"]
+    if stage:
+        for info in infos:
+            info["captions"] = [(start, stage_caption(text, text.endswith(("!", "?"))))
+                                for start, text in info["phrases"]]
+    else:
+        cards = [card_image(b[0]) for b in spec["beats"]]
+        caps = [caption_image(l.strip('"')) for l in lines]
+    bg = spec["bg"].copy()
+    if stage:
+        draw_stage(ImageDraw.Draw(bg, "RGBA"), 0)
     def main_char_pos(beat):
         for ch in beat[5]:
             if not (isinstance(ch, tuple) and len(ch) == 5):
@@ -642,12 +678,43 @@ def render(reel_name, preview=False):
         inf = infos[idx]
         laughing = inf["laugh_offset"] is not None and inf["laugh_offset"] <= local_sec < inf["laugh_offset"] + inf["laugh_dur"]
         prev_main = main_char_pos(spec["beats"][idx - 1]) if idx > 0 else None
-        img = bg.copy().convert("RGB")
-        img = draw_scene(img, reel_name, spec["beats"][idx], t, local, local_sec, prev_main, laughing)
+        img = bg.copy()
+        beat = spec["beats"][idx]
+        speech, guest, bills = None, False, 3
+        if stage:
+            speech = float(mouth[min(round(t*FPS), len(mouth)-1)])
+            phrase = max(i for i, (start, _) in enumerate(inf["captions"]) if start <= t + 1e-6)
+            # Scene numbers follow script.txt. Keep quotes and props out of the setup.
+            line = idx + 1
+            if reel_name.startswith("03"):
+                guest = line in (4, 9, 21, 28) or (line in (13, 23) and phrase > 0)
+                if line == 22 and not phrase:
+                    beat = spec["beats"][18]
+                if line == 18 and not phrase:
+                    beat = spec["beats"][15]
+                if line == 7:
+                    prev_main = None
+                elif line == 8:
+                    prev_main = (842, 1420, 1.3)
+            else:
+                guest = (line in (5, 7, 9, 17) and phrase > 0) or line == 21
+                if line in (1, 26):
+                    bills = 0
+                elif line == 2:
+                    bills = phrase + 1
+                if (line in (6, 16, 25) and not phrase) or line == 22 or (line == 23 and not phrase):
+                    beat = spec["beats"][13]
+                if line in (12, 13, 14):
+                    prev_main = None
+        img = draw_scene(img, reel_name, beat, t, local, local_sec, prev_main, laughing, speech, guest, bills)
         # crossfade the SCENE only (before card/caption, so text never ghosts)
         if state["prev"] is not None and local_sec < 0.25:
             img = Image.blend(state["prev"], img, smoothstep(local_sec / 0.25))
-        state["prev"] = img.copy()
+        state["prev"] = img.copy() if local_sec < .25 or durs[idx] - local_sec <= .04 else None
+        if stage:
+            caption = inf["captions"][phrase][1]
+            img.paste(caption, (0, 215), caption)
+            return img
         # card pop-in with easeOutBack overshoot
         c = cards[idx]
         kk = min(1.0, local_sec / 0.38)
@@ -678,7 +745,7 @@ def render(reel_name, preview=False):
         return
     outp = os.path.join(ROOT, "reels", reel_name, "reel.mp4")
     tmpv = os.path.join(ROOT, "reels", reel_name, "video_only.mp4")
-    nframes = int(total * FPS)
+    nframes = math.ceil(total * FPS)
     cmd = [FFMPEG, "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
            "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "19", "-preset", "veryfast", tmpv]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -686,8 +753,10 @@ def render(reel_name, preview=False):
         img = frame_at(f / FPS)
         proc.stdin.write(img.tobytes())
         if f % 300 == 0: print(f"  frame {f}/{nframes}")
-    proc.stdin.close(); proc.wait()
-    subprocess.run([FFMPEG, "-y", "-i", tmpv, "-i", audio, "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-shortest", outp], capture_output=True)
+    proc.stdin.close()
+    if proc.wait():
+        raise RuntimeError("Video encode failed")
+    subprocess.run([FFMPEG, "-y", "-i", tmpv, "-i", audio, "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-movflags", "+faststart", outp], check=True, capture_output=True)
     os.remove(tmpv)
     print("DONE", outp, f"{probe_dur(outp):.1f}s")
 

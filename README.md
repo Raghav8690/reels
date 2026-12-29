@@ -1,19 +1,28 @@
-# 4 Reels — rendered + shoot-ready (25–30s each)
+# Four animated reels
 
-## Rendered videos (animated stick-man character)
-
-Same character in all four: cool spiky hair, dot eyes, smirk. **Hoodie** (mustard hoodie, jeans) for standup, **formal** (navy suit, red tie) for system design. See `reels/character-sheet.jpg`. Built frame-by-frame in `render/make_reels.py` (PIL animation + offline Piper voiceover + burned-in captions/cards), because the AI image/video models are balance-billed and the account balance is empty — code-drawn keeps him pixel-identical in every frame.
+The stand-up reels use the saved comedian voice from `open-mic/`. The system design reels use offline Piper narration. All four videos include burned-in captions.
 
 | File | Duration | Spec |
 |---|---|---|
 | `reels/01-system-design-cache/reel.mp4` | 44.0s | 1080×1920, 30fps, H.264 + AAC voice |
 | `reels/02-system-design-scaling/reel.mp4` | 44.0s | 1080×1920, 30fps, H.264 + AAC voice |
-| `reels/03-standup-boss-literal/reel.mp4` | 44.0s | 1080×1920, 30fps, H.264 + AAC voice |
-| `reels/04-standup-job-hunt/reel.mp4` | 44.0s | 1080×1920, 30fps, H.264 + AAC voice |
+| `reels/03-standup-boss-literal/reel.mp4` | 91.6s | 1080×1920, 30fps, H.264 + AAC voice |
+| `reels/04-standup-job-hunt/reel.mp4` | 98.5s | 1080×1920, 30fps, H.264 + AAC voice |
 
-Version 3 (current): rebuilt from the user-updated scripts (25/25/32/32 spoken beats), laugh voice removed entirely (punchlines land on silent ~1s pause holds), slower natural voice pace, crossfade scene transitions + eased character slides/card pops. Standup reels are performed on a drawn stage set — brick wall, red curtains, spotlights, wooden floor, mic stand, bobbing audience in the foreground — in Hinglish (Roman captions/cards, Hindi Piper voice `hi_IN-rohan` +5% pitch variation; jokes chained into one connected day/week story per reel). All four run ~44s per the updated script timings. The linked reference reel was behind Instagram login, so its audio could not be pulled for a true clone — upload the file for closer voice matching.
+## Rebuilding the stand-up reels
 
-Re-render any reel: `python3 render/make_reels.py --reel 01-system-design-cache` (add `--preview` for per-beat stills). Needs `./.bin/ffmpeg` + Piper voice in `./.bin/voices/` (gitignored tooling).
+Each stand-up folder includes a finished mono `performance.wav` and phrase timings in `performance.srt`. The recording sets the pace, including breaths and punchline holds. Each script line maps to one scene. Keep the subtitles and recording in sync when editing `script.txt`. The renderer checks that the subtitle words match the script.
+
+Run these commands from the project root with Pillow, NumPy, DejaVu Sans, and the local `.bin/ffmpeg` and `.bin/ffprobe` binaries. Add `--preview` for stills. Rebuilding these two reels uses the saved audio and requires no voice credentials.
+
+```sh
+python3 render/make_reels.py --reel 03-standup-boss-literal
+python3 render/make_reels.py --reel 04-standup-job-hunt
+```
+
+## Original shoot notes
+
+The timings and English hooks below describe earlier drafts. Use the video table above and the stand-up subtitles for current timings.
 
 Scripts/hooks/captions below were built with the [instagram-agent-skill](https://github.com/Jakeschincariol/instagram-agent-skill) workflow (`/ig-reel` + `/ig-caption` + `/ig-human`): hooks scored with `hookscore.py`, scripts timed with `beats.py`, captions linted with `caption.py`. Tools vendored in `tools/` (MIT, see `tools/INSTAGRAM-AGENT-SKILL-LICENSE`). Nothing is posted for you — upload the MP4s yourself.
 
