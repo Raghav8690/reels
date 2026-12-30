@@ -89,7 +89,8 @@ def render(preview=False, folder=folder, performer=None):
     actor = performer(stage, tile) if performer else None
     phrases = [p for info in infos for p in info["phrases"]]
     starts = [t for t,_ in phrases]
-    captions = [stage_caption(s, s.endswith("!") or s=="hamesha").resize((934,260),Image.Resampling.LANCZOS) for _,s in phrases]
+    accents = getattr(actor, "accents", {"hamesha"})
+    captions = [stage_caption(s, s.endswith("!") or s in accents).resize((934,260),Image.Resampling.LANCZOS) for _,s in phrases]
     # Vowel energy opens the jaw. High-frequency consonants keep the lips closer.
     import wave
     with wave.open(track) as wav:

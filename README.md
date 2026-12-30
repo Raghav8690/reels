@@ -10,18 +10,20 @@ The stand-up reels use the saved comedian voice from `open-mic/`. The system des
 | `reels/04-standup-job-hunt/reel.mp4` | 98.5s | 1080×1920, 30fps, H.264 + AAC voice |
 | `reels/05-standup-lala-company/reel.mp4` | 58.2s | 1080×1920, 30fps, H.264 + AAC voice |
 | `reels/06-standup-salary-emi/reel.mp4` | 22.0s | 1080×1920, 30fps, H.264 + AAC voice |
+| `reels/07-standup-sandwich-policy/reel.mp4` | 33.5s | 1080×1920, 30fps, H.264 + AAC voice |
 
 ## Rebuilding the stand-up reels
 
 Each stand-up folder includes a finished mono `performance.wav` and phrase timings in `performance.srt`. The recording sets the pace, including breaths and punchline holds. Keep the subtitles and recording in sync when editing `script.txt`. The renderer checks that the subtitle words match the script.
 
-Run these commands from the project root with Pillow, NumPy, DejaVu Sans, and the local `.bin/ffmpeg` and `.bin/ffprobe` binaries. For reels 03 and 04, add `--preview` for stills. Reels 05 and 06 use `open-mic/stage.png`. Rebuilding these reels uses the saved audio and requires no voice credentials.
+Run these commands from the project root with Pillow, NumPy, DejaVu Sans, and the local `.bin/ffmpeg` and `.bin/ffprobe` binaries. For reels 03 and 04, add `--preview` for stills. Reels 05 through 07 use `open-mic/stage.png`. Rebuilding these reels uses the saved audio and requires no voice credentials.
 
 ```sh
 python3 render/make_reels.py --reel 03-standup-boss-literal
 python3 render/make_reels.py --reel 04-standup-job-hunt
 python3 render/open_mic.py
 python3 render/salary_emi.py
+python3 render/sandwich_policy.py
 ```
 
 ## Original shoot notes

@@ -51,6 +51,7 @@ def rotate(layer, angle, pivot):
     return layer.rotate(angle, Image.Resampling.BICUBIC, center=pivot)
 
 class Comic:
+    face_cues = (times, values, blinks)
     samples = [.9,4.6,8.3,11.7,13.38,14.56,17.45,21.38]
 
     def __init__(self, stage, tile):
@@ -82,7 +83,7 @@ class Comic:
         d.line([(215,481),(205,529)],'#09050a',16)
         d.line([(286,481),(290,529)],'#09050a',15)
 
-    def draw(self,img,t,level,low):
+    def gesture(self,t):
         def beat(center,width):
             return pulse(t,center,width)
         lean = (.32*math.sin(1.93*t)+1.6*beat(2.5,1.1)-1.3*beat(4.6,.58)
@@ -92,8 +93,13 @@ class Comic:
                  +1.16*beat(13.22,.5)+.7*beat(20.17,.52))
         elbow_angle = 8*shrug - 5*beat(15.51,.8)-4*beat(18.9,1)
         wrist_angle = 4*shrug-6*beat(14.68,.4)
+        drop = round(1.5*math.sin(t*1.87)-4*shrug+4*beat(15.35,.55)+3*beat(19.6,.8))
+        return lean, elbow_angle, wrist_angle, drop
+
+    def draw(self,img,t,level,low):
+        lean, elbow_angle, wrist_angle, drop = self.gesture(t)
         body = self.source.copy()
-        body.paste(face(self.tile,t,level,low,times,values,blinks),(50,15))
+        body.paste(face(self.tile,t,level,low,*self.face_cues),(50,15))
         body.putalpha(self.body)
         hand = rotate(self.palm,wrist_angle,wrist)
         joint = turn(wrist,elbow,elbow_angle)
@@ -104,7 +110,6 @@ class Comic:
         d.line([elbow,joint],fill='#ffe1be',width=8)
         limbs.alpha_composite(hand)
         limbs.alpha_composite(body)
-        drop = round(1.5*math.sin(t*1.87)-4*shrug+4*beat(15.35,.55)+3*beat(19.6,.8))
         actor = rotate(limbs,lean,hip)
         back = self.back.copy()
         # The cable follows the mic at the top and remains anchored near the floor.
