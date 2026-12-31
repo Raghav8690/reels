@@ -12,6 +12,10 @@ The stand-up reels use the saved comedian voice from `open-mic/`. The system des
 | `reels/06-standup-salary-emi/reel.mp4` | 22.0s | 1080×1920, 30fps, H.264 + AAC voice |
 | `reels/07-standup-sandwich-policy/reel.mp4` | 33.5s | 1080×1920, 30fps, H.264 + AAC voice |
 
+## YouTube special
+
+[Lala Company](youtube/lala-company/lala-company.mp4) runs 6:44 in widescreen. The [show notes](youtube/lala-company/SHOW-NOTES.md) cover the comedy references, scene structure and render commands. The folder also includes the [script](youtube/lala-company/script.txt), [SRT](youtube/lala-company/subtitles.srt) and [YouTube description](youtube/lala-company/caption.txt).
+
 ## Rebuilding the stand-up reels
 
 Each stand-up folder includes a finished mono `performance.wav` and phrase timings in `performance.srt`. The recording sets the pace, including breaths and punchline holds. Keep the subtitles and recording in sync when editing `script.txt`. The renderer checks that the subtitle words match the script.
