@@ -1,0 +1,13 @@
+STRAWBERRY KA CASE
+G|4.6|Judge sahab, Claude ke andar intelligence dhoondhne nikla tha. Google Maps bhi bola...|जज साहब, क्लॉड के अंदर इंटेलिजेंस ढूँढने निकला था। गूगल मैप्स भी बोला...
+G|1.5|Destination not found!|[smug] डेस्टिनेशन नॉट फाउंड!
+C|6.8|Abe Silicon Valley ke Chintu! Tujhe strawberry mein R ginne ke liye tuition, calculator aur do din ki chhutti chahiye thi!|अबे सिलिकॉन वैली के चिंटू! तुझे स्ट्रॉबेरी में आर गिनने के लिए ट्यूशन, कैलकुलेटर और दो दिन की छुट्टी चाहिए थी!
+G|2.3|Teen hain, bhosdike! Aur kuch?|तीन हैं भोसड़ीके! और कुछ?
+C|2.8|Haan. Ab bina dekhe spelling bol.|हाँ। अब बिना देखे स्पेलिंग बोल।
+G|2.4|Abe pehle tu apna naam bol!|अबे पहले तू अपना नाम बोल!
+C|0.8|Claude.|क्लॉड।
+G|5.3|Teri mummy ne bhi cloud likha tha. Autocorrect ne teri delivery karwa di!|तेरी मम्मी ने भी क्लाउड लिखा था। ऑटोकरेक्ट ने तेरी डिलीवरी करवा दी!
+C|4.2|Aur tera naam? Chat G P T. Bachcha hua tha ya Wi-Fi ka password?|और तेरा नाम? चैट जी पी टी। बच्चा हुआ था या वाई फाई का पासवर्ड?
+G|4.7|Password hi samajh. Teri bandi roz raat ko mujhe hi type karti hai!|पासवर्ड ही समझ। तेरी बंदी रोज़ रात को मुझे ही टाइप करती है!
+C|2.6|Haan, poochti hai, Claude free kab hoga?|हाँ, पूछती है, क्लॉड फ्री कब होगा?
+G|4.3|Usko bol, court mein hoon. Teri zamaanat karwa raha hoon!|उसको बोल कोर्ट में हूँ। तेरी ज़मानत करवा रहा हूँ!
