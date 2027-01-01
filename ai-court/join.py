@@ -1,0 +1,31 @@
+from sequence import order
+import wave, json, subprocess as sp
+def stamp(t):
+    ms=round(t*1000)
+    return f'{ms//3600000:02}:{ms//60000%60:02}:{ms//1000%60:02},{ms%1000:03}'
+clock=0
+idx=0
+timeline=[]
+with wave.open('audio/full.wav','wb') as out,open('audio/list','w') as files,open('chapters.txt','w') as chapter,open('court.srt','w') as sub:
+    out.setparams((1,2,48000,0,'NONE',''))
+    for n in order:
+        name='audio/m'+str(n)
+        title,cues=json.load(open(name+'.json'))
+        with wave.open(name+'.wav') as w:
+            frames=w.getnframes()
+            count=int(sp.check_output(['../.bin/ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=nb_frames','-of','csv=p=0',f'audio/f{n}.mp4']))
+            assert frames==count*2000
+            timeline.append([n,count,[title,cues]])
+            out.writeframes(w.readframes(frames))
+        print(f"file f{n}.mp4\nduration {frames/48000:.8f}",file=files)
+        print(stamp(clock)[3:8],title.title().replace('Chatgpt','ChatGPT'),file=chapter)
+        for a,b,p,en in cues:
+            idx+=1
+            print(idx,stamp(clock+a)+' --> '+stamp(clock+b),('ChatGPT' if p=='G' else 'Claude')+' — '+en+'\n',sep='\n',file=sub)
+        clock+=frames/48000
+with open("court.srt","rb+") as f:
+    f.seek(-1,2)
+    f.truncate()
+print(clock)
+json.dump(timeline,open("timeline.json","w"),indent=2)
+sp.run(['../.bin/ffmpeg','-loglevel','error','-y','-f','concat','-safe','0','-i','audio/list','-i','audio/full.wav','-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','160k','-movflags','+faststart','AI-Court.mp4'],check=True)

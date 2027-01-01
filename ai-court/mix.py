@@ -7,7 +7,7 @@ def read(name):
 def rms(a,n=480):
     return np.sqrt(np.mean(a[:len(a)//n*n].reshape(-1,n)**2,axis=1))
 def voice(p,n):
-    f='audio/'+('Ga' if p=='G' else 'C')+str(n)
+    f='audio/'+(('Gb' if n==9 else 'Ga') if p=='G' else 'C')+str(n)
     a=read(f+'.wav')
     ts=json.load(open(f+'.json'))
     vol=rms(a)
@@ -19,6 +19,8 @@ def voice(p,n):
     cuts.append(len(a))
     for l,h in zip(cuts,cuts[1:]):
         z=a[l:h]
+        if p=='G' and n==8 and l < 17*R < h:
+            z=np.r_[a[l:int(16.68*R)],a[int(17.78*R):h]]
         v=rms(z)
         q=np.percentile(v,92)
         ix=np.where(v>q*.044)[0]

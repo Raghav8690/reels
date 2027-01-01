@@ -1,0 +1,13 @@
+PAPA KA PHONE
+C|4.4|Papa ka phone uthaaya tha. Bole, beta placement hui?|पापा का फोन उठाया था। बोले बेटा प्लेसमेंट हुई?
+G|3.9|Tune bola hoga, papa, yeh bahut achha sawaal hai!|तूने बोला होगा पापा, ये बहुत अच्छा सवाल है!
+C|4.7|Nahi, bola offer hai. Bas company ki thodi si background check kar raha hoon.|नहीं, बोला ऑफर है। बस कंपनी की थोड़ी सी बैकग्राउंड चेक कर रहा हूँ।
+G|1.6|Kaunsi company thi?|कौन सी कंपनी थी?
+C|1.7|Lala Company.|लाला कंपनी।
+G|4.8|Abe bhaag! Wahan engineer baad mein banta hai, pehle boss ka kutta ghumaata hai!|अबे भाग! वहाँ इंजीनियर बाद में बनता है, पहले बॉस का कुत्ता घुमाता है!
+C|3.8|Tabhi interview mein poochha, are you comfortable with a lead?|तभी इंटरव्यू में पूछा, आर यू कम्फर्टेबल विद अ लीड?
+G|3.1|Haan, team lead nahi. Gale wala patta!|हाँ, टीम लीड नहीं। गले वाला पट्टा!
+C|4.8|Ek minute. Tujhe itna kaise pata? Tu wahan pehle kaam karta tha?|एक मिनट। तुझे इतना कैसे पता? तू वहाँ पहले काम करता था?
+G|3.1|Haan. Phir promotion ho gaya.|हाँ। फिर प्रमोशन हो गया।
+C|2.9|Ab tujhe ghumaane ka banda rakh rahe hain?|अब तुझे घुमाने का बंदा रख रहे हैं?
+G|3.4|Haan bhai. Monday se time pe aa jaana!|हाँ भाई। मंडे से टाइम पे आ जाना!

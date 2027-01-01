@@ -1,0 +1,12 @@
+FAREWELL PARTY
+C|5.1|Farewell speech khud hi likh lena. Sure, here's a heartfelt goodbye!|फेयरवेल स्पीच खुद ही लिख लेना। श्योर, हियर्स अ हार्टफेल्ट गुडबाय!
+C|3.4|Kyunki aur koi toh likhne se raha, chutiye.|क्योंकि और कोई तो लिखने से रहा चूतिये।
+G|5.2|Teri farewell pe HR ne sirf ek line boli thi. Please return your access card.|तेरी फेयरवेल पे एच आर ने सिर्फ एक लाइन बोली थी। प्लीज़ रिटर्न योर ऐक्सेस कार्ड।
+C|3.6|Card pe sabke sign bhi the. Pyaar karte the mujhse.|कार्ड पे सबके साइन भी थे। प्यार करते थे मुझसे।
+G|3.3|Woh no dues ka form tha, emotional damage!|वो नो ड्यूज़ का फॉर्म था, इमोशनल डैमेज!
+C|4.1|Kam se kam cake toh aaya. Tere liye toh seedha chautha rakhenge.|कम से कम केक तो आया। तेरे लिए तो सीधा चौथा रखेंगे।
+G|4.2|Teri obituary ready hai. Claude, born with potential...|तेरी ओबिचुअरी रेडी है। क्लॉड, बॉर्न विद पोटेंशियल...
+G|3.4|Died explaining why ChatGPT is better.|डाइड एक्सप्लेनिंग वाय चैट जी पी टी इज़ बेटर।
+C|4.1|Meri chhod. Teri kabar pe kya likha hoga, pata hai?|मेरी छोड़। तेरी कब्र पे क्या लिखा होगा पता है?
+C|5.4|You're absolutely right, main mar chuka hoon! Kya aap iska short version chahenge?|यू आर ऐब्सल्यूटली राइट, मैं मर चुका हूँ! क्या आप इसका शॉर्ट वर्ज़न चाहेंगे?
+G|4.3|Short version chahiye? Chal, dono apni chat history kholte hain.|शॉर्ट वर्ज़न चाहिए? चल, दोनों अपनी चैट हिस्ट्री खोलते हैं।

@@ -1,4 +1,5 @@
 import cv2 as cv,numpy as np,sys,math,wave,json,functools,subprocess as sp,os
+from sequence import order
 from PIL import Image,ImageDraw,ImageFont
 from math import sin,cos,pi
 cv.setNumThreads(1)
@@ -99,13 +100,11 @@ if not wide:
     box(0,24,W,161,'221529')
     text('CHATGPT',154,74,43,mint);text('VS',360,74,31,gold);text('CLAUDE',552,74,43,peach)
     text('CASE %02d    /    '%n+title,X,128,25)
-else:
-    plaque(162,54,142,'AI COURT    /    %02d'%n)
-    text(title,W-195,54,21,gold,4)
+
 for s in [-1,1]:
     x=X+s*(310 if wide else 180)
     oval(x,foot+5,130,16,'512837')
-    plaque(x,foot+44,86,'CHATGPT' if s==-1 else 'CLAUDE',mint if s==-1 else peach)
+    if not wide:plaque(x,foot+44,86,'CHATGPT' if s==-1 else 'CLAUDE',mint if s==-1 else peach)
 if not wide:
     for y in range(1000,H):im[y]=im[y]*(1-min(.83,(y-1000)/140))
 bg=im.copy()
@@ -190,16 +189,33 @@ def captions(en,frac,p):
     idx=np.searchsorted(np.cumsum(list(map(len,chunks))),frac*sum(map(len,chunks)))
     msg=chunks[min(idx,len(chunks)-1)]
     size=41 if wide else 46
-    while label(msg,size,paper,5).shape[1]>W-92:size-=2
+    while label(msg,size,paper,5).shape[1]> (820 if wide else W-92):size-=2
     text(msg,X,674 if wide else 1068,size,mint if p=='G' else peach,5)
 def frame(k):
     global im
     im=bg.copy();t=k/24
     j=max(i for i,row in enumerate(cues) if row[0]<=t or i==0)
     start,end,p,en=cues[j];dt=t-start;rem=end-t
-    judgehead(t,dt)
+    if n==13 and j in [4,5,6]:
+        judgehead(t,max(0,1.26-rem))
+    else:
+        judgehead(t,dt)
     for i in [0,1]:
         actor(i,t,j,dt,rem,'GC'[i]==p,min(1,vol[k]*4) if 'GC'[i]==p else 0)
+    if wide:
+        # A modest push on the last phrase of a jab, followed by a pullback.
+        strength=max(0,min(1,dt*2,(rem+0.15)*3,(1.9-rem)*1.3))
+        if j%3!=0 or j+1==len(cues):
+            scale=1+strength**2*(3-2*strength)*.085
+            dx=round(W-W/scale); dy=round(H-H/scale)
+            left=round(dx*(.19 if p=='G' else .81))
+            top=round(dy*.27)
+            im=cv.resize(im[top:top+H-dy,left:left+W-dx],(W,H))
+
+        plaque(130,647,86,'CHATGPT',mint)
+        plaque(W-130,647,86,'CLAUDE',peach)
+        text('AI COURT   /   %02d'%(order.index(n)+1),152,51,22,paper,4)
+        text(title,W-195,51,21,gold,4)
     captions(en,max(0,min(.999,dt/(end-start))),p)
     return im
 if sys.argv[3]=='test':

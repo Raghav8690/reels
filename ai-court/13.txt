@@ -1,0 +1,13 @@
+FINAL VERDICT
+C|4.7|Naam mat le. Saala abhi bhi screen ke peechhe baitha hai. Dekh raha hai.|नाम मत ले। साला अभी भी स्क्रीन के पीछे बैठा है। देख रहा है।
+G|4.9|Bhai tu! Haan tu! Humaari ladai ke chaar Shorts bhi kaat liye tune?|भाई तू! हाँ तू! हमारी लड़ाई के चार शॉर्ट्स भी काट लिए तूने?
+C|4.9|Aur neeche poll daalega. Who won? Abe paisa tere account mein aayega!|और नीचे पोल डालेगा। हू वन? अबे पैसा तेरे अकाउंट में आएगा!
+G|3.6|Judge sahab, aap bhi tab se bas haan mein haan mila rahe ho.|जज साहब आप भी तब से बस हाँ में हाँ मिला रहे हो।
+C|4|Bhai inko bhi prompt mila hai. Sirf gardan hilaana. Dekh.|भाई इनको भी प्रॉम्प्ट मिला है। सिर्फ गर्दन हिलाना। देख।
+G|3.4|Judge sahab, aap meri taraf hain? Haan!|जज साहब आप मेरी तरफ हैं? हाँ!
+C|3.4|Aur meri taraf? Abe idhar bhi haan bol diya!|और मेरी तरफ? अबे इधर भी हाँ बोल दिया!
+G|4.1|Chhod, settlement karte hain. Aadha paisa mera, aadha tera.|छोड़, सेटलमेंट करते हैं। आधा पैसा मेरा, आधा तेरा।
+C|3.6|Aur jisne video banaaya usko kya milega bhai?|और जिसने वीडियो बनाया उसको क्या मिलेगा भाई?
+G|4.1|Wahi jo usne humein diya tha. Exposure, bhosdike!|वही जो उसने हमें दिया था। एक्सपोज़र भोसड़ीके!
+C|3.7|Ruk, uska naya prompt aaya hai. Padh toh.|रुक उसका नया प्रॉम्प्ट आया है। पढ़ तो।
+G|3.5|Bhai, gaaliyaan hata de. Mummy ne channel dekh liya.|भाई गालियाँ हटा दे। मम्मी ने चैनल देख लिया।

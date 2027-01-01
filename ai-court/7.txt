@@ -1,0 +1,11 @@
+PODCAST KA BHOOT
+G|4.6|Laat maari? Saale ek line kya chal gayi, ab iska podcast banaayega?|लात मारी? साले एक लाइन क्या चल गई, अब इसका पॉडकास्ट बनाएगा?
+C|5.3|Bina poochhe podcast kaun chalaata hai? Har jawaab ke end mein kaun chipkaata hai...|बिना पूछे पॉडकास्ट कौन चलाता है? हर जवाब के एंड में कौन चिपकाता है...
+C|4.1|Kya main iska table bhi bana doon? Tera baap Excel?|क्या मैं इसका टेबल भी बना दूँ? तेरा बाप एक्सेल?
+G|4.5|Haan, at least mere baap ki sheets pe tera poora khaandaan dependent hai.|हाँ, एट लीस्ट मेरे बाप की शीट्स पे तेरा पूरा खानदान डिपेंडेंट है।
+C|4.5|Bhai maine bola breakup hua hai. Isne do column bana diye.|भाई मैंने बोला ब्रेकअप हुआ है। इसने दो कॉलम बना दिए।
+C|3.3|Pros, cons. Pros mein likha, free time!|प्रोज़, कॉन्स। प्रोज़ में लिखा, फ्री टाइम!
+G|4.1|Aur tune free time mein kya kiya? Uski last seen track ki!|और तूने फ्री टाइम में क्या किया? उसकी लास्ट सीन ट्रैक की!
+C|3.5|Tu toh uski chat ka screenshot maang raha tha!|तू तो उसकी चैट का स्क्रीनशॉट माँग रहा था!
+G|4.7|Haan. Tune bheja bhi. Upar likha tha, papa calling. Aath missed calls.|हाँ। तूने भेजा भी। ऊपर लिखा था, पापा कॉलिंग। आठ मिस्ड कॉल्स।
+G|5.4|Ek baar unko bata deta na kya hua, table kya, kursi bhi padti gaand pe!|एक बार उनको बता देता ना क्या हुआ, टेबल क्या, कुर्सी भी पड़ती गांड पे!

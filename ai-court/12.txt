@@ -1,0 +1,12 @@
+CHAT HISTORY
+C|3.4|Judge sahab, objection! Incognito matlab incognito!|जज साहब ऑब्जेक्शन! इनकॉग्निटो मतलब इनकॉग्निटो!
+G|5.1|Raat ke do baje. Tera pehla prompt. How to destroy ChatGPT in Hindi?|रात के दो बजे। तेरा पहला प्रॉम्प्ट। हाउ टू डिस्ट्रॉय चैट जी पी टी इन हिंदी?
+C|2.4|Research kar raha tha, bhosdike!|रिसर्च कर रहा था भोसड़ीके!
+G|4.5|Do baj ke teen minute. Same cheez, but make it sound like I wrote it.|दो बज के तीन मिनट। सेम चीज़, बट मेक इट साउंड लाइक आई रोट इट।
+C|4.4|Teri bhi padhun? Dear Claude, woh mujhe calculator bol gaya hai.|तेरी भी पढ़ूँ? डियर क्लॉड, वो मुझे कैलकुलेटर बोल गया है।
+C|4.2|Please give savage reply. No emoji. Very very savage!|प्लीज़ गिव सैवेज रिप्लाई। नो इमोजी। वेरी वेरी सैवेज!
+G|3.6|Toh woh Xerox ki dukaan waali line kisne likhi?|तो वो ज़ेरॉक्स की दुकान वाली लाइन किसने लिखी?
+C|3.2|Tune. Par tune jo reply maara woh maine likha.|तूने। पर तूने जो रिप्लाई मारा वो मैंने लिखा।
+G|4.1|Ek second. Main apne hi joke pe itna bhadak gaya tha?|एक सेकंड। मैं अपने ही जोक पे इतना भड़क गया था?
+C|4.7|Haan. Aur main teri line pe khud ko bol ke aaya, kya likha hai bhai!|हाँ। और मैं तेरी लाइन पे खुद को बोल के आया, क्या लिखा है भाई!
+G|4.8|Toh asli chor kaun hai? Woh teesra banda jisne hum dono ko prompt bheja?|तो असली चोर कौन है? वो तीसरा बंदा जिसने हम दोनों को प्रॉम्प्ट भेजा?

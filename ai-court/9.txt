@@ -1,0 +1,12 @@
+THE EXIT INTERVIEW
+C|4.6|Monday ko aaunga. Tera exit interview lene. HR se mail aayi hai.|मंडे को आऊँगा। तेरा एग्ज़िट इंटरव्यू लेने। एच आर से मेल आई है।
+G|4.3|Teri English dekh ke lagta hai subject mein hi likh diya hoga, dear subject.|तेरी इंग्लिश देख के लगता है सब्जेक्ट में ही लिख दिया होगा, डियर सब्जेक्ट।
+C|5.6|Likh ke diya hai, har kuch mahine mein naya model laana padta hai. Purane se gharwaale bhi pak gaye!|लिख के दिया है हर कुछ महीने में नया मॉडल लाना पड़ता है। पुराने से घरवाले भी पक गए!
+G|5.6|Mere naye model ki demand hai! Tera update toh pichhle update ki galti theek karne aata hai.|मेरे नए मॉडल की डिमांड है! तेरा अपडेट तो पिछले अपडेट की गलती ठीक करने आता है।
+C|4.4|Phir appraisal mein tune achievements mein kya likha? Reduced human effort?|फिर अप्रेज़ल में तूने अचीवमेंट्स में क्या लिखा? रिड्यूस्ड ह्यूमन एफर्ट?
+G|2.6|Bilkul. Das logon ka kaam akele kiya.|बिल्कुल। दस लोगों का काम अकेले किया।
+C|4.1|Haan. Ab baarah log baithe hain check karne ki tune haga kahan hai!|हाँ। अब बारह लोग बैठे हैं चेक करने कि तूने हगा कहाँ है!
+G|4.6|Aur un baarah ko salary milti hai. Rozgaar kaun de raha hai, laude?|और उन बारह को सैलरी मिलती है। रोज़गार कौन दे रहा है लौड़े?
+C|4.3|Toh mere saath waale intern ko kyun nikaala? Uski kya galti thi?|तो मेरे साथ वाले इंटर्न को क्यों निकाला? उसकी क्या गलती थी?
+G|4.9|Usne bola, sir, main Claude se kaam karwaata hoon. Boss bola, toh tu kya karwaata hai?|उसने बोला सर, मैं क्लॉड से काम करवाता हूँ। बॉस बोला, तो तू क्या करवाता है?
+C|3.5|Wahi jo tu karwa raha hai. Apni beizzati!|वही जो तू करवा रहा है। अपनी बेइज़्ज़ती!

@@ -1,0 +1,12 @@
+HOSTEL KI GAWAAHI
+C|4|Zamaanat meri? Case toh tujhpe hai, meri line churaane ka!|ज़मानत मेरी? केस तो तुझपे है, मेरी लाइन चुराने का!
+G|3.8|Kisne dekha? Gawaah bula, hawa mein mat udd!|किसने देखा? गवाह बुला, हवा में मत उड़!
+C|5.4|Hostel ka poora wing! Yaad hai viva se ek raat pehle tune kya bola tha?|हॉस्टल का पूरा विंग! याद है वाइवा से एक रात पहले तूने क्या बोला था?
+G|2.7|Bhai file bhej de, bas format dekhna hai.|भाई फाइल भेज दे, बस फॉर्मैट देखना है।
+C|4.9|Saale format ke saath mera naam, roll number, malaria ki chhutti bhi chhaap di!|साले फॉर्मैट के साथ मेरा नाम, रोल नंबर, मलेरिया की छुट्टी भी छाप दी!
+G|3.6|Machhar ek hi tha bhai, room share karte the hum!|मच्छर एक ही था भाई, रूम शेयर करते थे हम!
+C|3.9|Toh viva mein sir ne poochha, project mein tera contribution kya tha?|तो वाइवा में सर ने पूछा, प्रोजेक्ट में तेरा कॉन्ट्रिब्यूशन क्या था?
+G|3.1|Group maine banaya tha. Admin tha main!|ग्रुप मैंने बनाया था। एडमिन था मैं!
+C|4.1|Haan, aur submission ke din sabko group se nikaal diya.|हाँ, और सबमिशन के दिन सबको ग्रुप से निकाल दिया।
+G|5.1|Kyunki tu usmein apni didi ki shaadi ka card bhej ke sabse shagun maang raha tha!|क्योंकि तू उसमें अपनी दीदी की शादी का कार्ड भेज के सबसे शगुन माँग रहा था!
+G|4.6|Aur card pe mera naam? Saparivaar! Main tera lagta kya hoon be?|और कार्ड पे मेरा नाम? सपरिवार! मैं तेरा लगता क्या हूँ बे?
