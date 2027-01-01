@@ -1,0 +1,14 @@
+SHAADI KA PHOOPHA
+C|5.8|ChatGPT woh shaadi wala phoopha hai, jisko pata kuch nahi, par gyaan aise pelega...|चैट जी पी टी वो शादी वाला फूफा है जिसको पता कुछ नहीं, पर ज्ञान ऐसे पेलेगा...
+C|2.2|Jaise UPSC top karke aaya ho!|जैसे यू पी एस सी टॉप करके आया हो!
+G|5.3|Aur tu? Free ka buffet thoos ke caterer ko recipe sikha raha tha, saale!|और तू? फ्री का बुफे ठूस के कैटरर को रेसिपी सिखा रहा था साले!
+C|4.7|Poora internet tu thoos ke aaya, dakaar mein bhi fake facts nikalte hain!|पूरा इंटरनेट तू ठूस के आया, डकार में भी फेक फैक्ट्स निकलते हैं!
+G|3.7|Achha? Shaadi mein paneer kisne banaya tha, yaad hai?|अच्छा? शादी में पनीर किसने बनाया था, याद है?
+C|1.5|Sharma caterers.|शर्मा कैटरर्स।
+G|2.2|Shaadi hui hi nahi, bhosdike!|शादी हुई ही नहीं भोसड़ीके!
+G|2.1|Fake facts ka choda!|फेक फैक्ट्स का चोदा!
+C|4.3|Haan, kyunki tune kundli mila ke bola tha chhattees ke chhattees gun milte hain.|हाँ क्योंकि तूने कुंडली मिला के बोला था छत्तीस के छत्तीस गुण मिलते हैं।
+G|1.4|Toh? Milte the!|तो? मिलते थे!
+C|3.4|Dono PDF ladke ki thi, madarchod!|दोनों पी डी एफ लड़के की थी मादरचोद!
+G|3.9|Toh ladki wali file kholi kyun nahi tune, pandit ji?|तो लड़की वाली फाइल खोली क्यों नहीं तूने पंडित जी?
+G|3.7|Do kundli mein hi tera free plan khatam ho gaya?|दो कुंडली में ही तेरा फ्री प्लान खत्म हो गया?
