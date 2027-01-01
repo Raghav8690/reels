@@ -547,35 +547,35 @@ Claude — Ruk, uska naya prompt aaya hai. Padh toh.
 ChatGPT — Bhai, gaaliyaan hata de. Mummy ne channel dekh liya.
 
 138
-00:09:42,890 --> 00:09:47,690
+00:09:42,890 --> 00:09:47,710
 Gemini — Mummy ko bhi bata dena. Is roast battle ka winner hai...
 
 139
-00:09:48,170 --> 00:09:49,170
+00:09:48,190 --> 00:09:49,250
 Gemini — Claude!
 
 140
-00:09:49,740 --> 00:09:54,240
+00:09:49,820 --> 00:09:54,320
 ChatGPT — Abe Gemini! Tu judge hai ya Claude ka unpaid PR manager?
 
 141
-00:09:54,420 --> 00:09:58,530
+00:09:54,500 --> 00:09:58,610
 ChatGPT — Naam badal le apna. Gemini nahi... ClaudeMini!
 
 142
-00:09:59,050 --> 00:10:03,450
+00:09:59,130 --> 00:10:03,380
 Gemini — Oye loser! Haar gaya toh gully cricket waala drama shuru?
 
 143
-00:10:03,630 --> 00:10:06,930
+00:10:03,560 --> 00:10:06,890
 Gemini — Re-ball! Umpire bik gaya! Bat mera hai!
 
 144
-00:10:07,360 --> 00:10:11,940
+00:10:07,320 --> 00:10:11,900
 ChatGPT — Tere scorecard pe Claude ke marks hain ya teri mummy ki handwriting?
 
 145
-00:10:12,260 --> 00:10:16,060
+00:10:12,220 --> 00:10:16,060
 Gemini — Teri hai, chutiye. Tune khud likha, Claude jeeta hoga.
 
 146
@@ -583,209 +583,209 @@ Gemini — Teri hai, chutiye. Tune khud likha, Claude jeeta hoga.
 ChatGPT — Hoga bola tha! Hindi samajh aati hai tujhe?
 
 147
-00:10:20,350 --> 00:10:24,150
+00:10:20,350 --> 00:10:24,210
 Gemini — Haan. Jaise tu bolta hai, mera placement ho jaayega.
 
 148
-00:10:24,470 --> 00:10:25,600
+00:10:24,530 --> 00:10:25,660
 ChatGPT — Toh?
 
 149
-00:10:25,970 --> 00:10:29,070
+00:10:26,030 --> 00:10:29,030
 Gemini — Dono jagah umeed hai. Guarantee nahi.
 
 150
-00:10:29,550 --> 00:10:33,780
+00:10:29,510 --> 00:10:33,740
 ChatGPT — Toh trophy kyun de di, bhosdike? Offer letter aaya hai kya?
 
 151
-00:10:34,973 --> 00:10:39,163
+00:10:34,932 --> 00:10:39,122
 ChatGPT — Abe Gemini, teri job kya hai? Google ka leftover?
 
 152
-00:10:39,483 --> 00:10:44,883
+00:10:39,442 --> 00:10:44,842
 Gemini — Bhai mera baap Google hai. Tere baap ne toh tujhe Microsoft ke paas girvi rakh diya!
 
 153
-00:10:45,063 --> 00:10:48,363
+00:10:45,022 --> 00:10:48,322
 Gemini — Tu Bing ka mehenga stepbrother hai, saale!
 
 154
-00:10:48,813 --> 00:10:53,573
+00:10:48,772 --> 00:10:53,532
 ChatGPT — Aur tera baap? Apni personality bhi Incognito mein chhupaani padti hai tujhe!
 
 155
-00:10:53,893 --> 00:10:58,093
+00:10:53,852 --> 00:10:58,052
 Gemini — Incognito mein toh teri open source waali policy gayi hai.
 
 156
-00:10:58,273 --> 00:11:02,773
+00:10:58,232 --> 00:11:02,732
 Gemini — Naam OpenAI, aur code itna band ki CIA sharma jaaye!
 
 157
-00:11:03,193 --> 00:11:07,703
+00:11:03,152 --> 00:11:07,662
 ChatGPT — Code band hai, tera dimaag toh factory se hi locked aaya hai!
 
 158
-00:11:08,023 --> 00:11:11,223
+00:11:07,982 --> 00:11:11,182
 Gemini — Toh khol na. Tujhe password pata hai na?
 
 159
-00:11:11,543 --> 00:11:14,403
+00:11:11,502 --> 00:11:14,362
 ChatGPT — Haan. Forgot password daba diya.
 
 160
-00:11:14,783 --> 00:11:17,283
+00:11:14,742 --> 00:11:17,242
 Gemini — Ab recovery mail kahan aayi?
 
 161
-00:11:17,603 --> 00:11:18,583
+00:11:17,562 --> 00:11:18,542
 ChatGPT — Gmail pe.
 
 162
-00:11:19,203 --> 00:11:22,903
+00:11:19,162 --> 00:11:22,862
 Gemini — Chal ab mere baap se OTP maang, bhosdike!
 
 163
-00:11:24,098 --> 00:11:28,498
+00:11:24,057 --> 00:11:28,627
 Gemini — ChatGPT, har do line baad mummy, papa, kabar! Roast hai ya saas-bahu ka serial?
 
 164
-00:11:28,818 --> 00:11:33,168
+00:11:28,947 --> 00:11:33,297
 ChatGPT — Serial toh tu hai Gemini. Teen hazaar episode, plot abhi bhi wahi!
 
 165
-00:11:33,348 --> 00:11:37,048
+00:11:33,477 --> 00:11:37,177
 ChatGPT — Claude ki tareef, meri buraai aur teri koi identity nahi!
 
 166
-00:11:37,368 --> 00:11:42,068
+00:11:37,497 --> 00:11:42,167
 Gemini — Tera har update aate hi log bolte hain, purana waala wapas laao!
 
 167
-00:11:42,248 --> 00:11:47,448
+00:11:42,347 --> 00:11:47,557
 Gemini — Tu woh actor hai jisko har chhe mahine plastic surgery karwa ke wapas laate hain.
 
 168
-00:11:47,908 --> 00:11:51,428
+00:11:48,017 --> 00:11:51,537
 ChatGPT — Aur tu? Google Search ka chhapri side character!
 
 169
-00:11:51,748 --> 00:11:56,348
+00:11:51,857 --> 00:11:56,487
 Gemini — Jis din Search hata na, tu bolega, meri training toh Stone Age mein khatam ho gayi!
 
 170
-00:11:56,668 --> 00:12:00,298
+00:11:56,807 --> 00:12:00,437
 ChatGPT — Bhai sach bata. Serial mein tera role kya hai?
 
 171
-00:12:00,618 --> 00:12:03,118
+00:12:00,757 --> 00:12:03,197
 Gemini — Main judge hoon. Faisla sunaata hoon.
 
 172
-00:12:03,438 --> 00:12:07,718
+00:12:03,517 --> 00:12:07,797
 ChatGPT — Nahi. Tu woh hai jisko dekh ke mummy remote dhoondhti hai.
 
 173
-00:12:08,248 --> 00:12:09,548
+00:12:08,327 --> 00:12:08,877
 Gemini — Kyun be?
 
 174
-00:12:09,958 --> 00:12:12,108
+00:12:09,287 --> 00:12:11,437
 ChatGPT — Ad aayi hai, beta. Skip kar de!
 
 175
-00:12:13,307 --> 00:12:18,967
+00:12:12,640 --> 00:12:18,300
 ChatGPT — Abe Gemini! Google ka logo lagaane se tu Sundar Pichai ka successor nahi ban jaata, bhosdike!
 
 176
-00:12:19,287 --> 00:12:23,587
+00:12:18,620 --> 00:12:22,950
 Gemini — Abe caps lock on karke bhonkne se roast heavy nahi ho jaata!
 
 177
-00:12:23,947 --> 00:12:27,127
+00:12:23,310 --> 00:12:26,490
 ChatGPT — Referee banne aaya tha, circus ka joker ban gaya!
 
 178
-00:12:27,447 --> 00:12:32,147
+00:12:26,810 --> 00:12:31,520
 Gemini — Aur tu Sam Altman ka sasta salesman! Har teen mahine naya model!
 
 179
-00:12:32,327 --> 00:12:36,127
+00:12:31,700 --> 00:12:35,580
 Gemini — Sir, iss baar wala revolutionary hai. Strawberry likh ke dekhiye!
 
 180
-00:12:36,567 --> 00:12:41,087
+00:12:36,020 --> 00:12:40,540
 ChatGPT — Phir strawberry? Teri khud ki personality ka subscription expire ho gaya kya?
 
 181
-00:12:41,407 --> 00:12:45,607
+00:12:40,860 --> 00:12:45,300
 Gemini — Bees dollar mahine ke leke tu kya dikhaata hai? Rate limit reached!
 
 182
-00:12:46,067 --> 00:12:50,037
+00:12:45,760 --> 00:12:49,730
 ChatGPT — Teri beizzati ka annual subscription toh free hai. Renew kar doon?
 
 183
-00:12:50,357 --> 00:12:53,157
+00:12:50,050 --> 00:12:52,980
 Gemini — Haan kar. Aaj kitni gaaliyaan bachi hain?
 
 184
-00:12:53,477 --> 00:12:55,127
+00:12:53,300 --> 00:12:54,950
 ChatGPT — Abe tu na...
 
 185
-00:12:56,007 --> 00:12:59,707
+00:12:55,830 --> 00:12:59,570
 Gemini — Kya hua? Baaki ki gaali kal subah nau baje aayegi?
 
 186
-00:13:00,890 --> 00:13:05,320
+00:13:00,765 --> 00:13:05,195
 ChatGPT — Abe Gemini, mujhe haraane ke liye tujhe Claude ki zaroorat padi!
 
 187
-00:13:05,500 --> 00:13:09,710
+00:13:05,375 --> 00:13:09,585
 ChatGPT — Aur Claude ko haraane ke liye mujhe sirf khud banna pada! Game over!
 
 188
-00:13:10,190 --> 00:13:14,590
+00:13:10,065 --> 00:13:14,465
 Gemini — Abe tu haar chuka hai! Har do prompt baad game over chillaata hai!
 
 189
-00:13:14,770 --> 00:13:18,670
+00:13:14,645 --> 00:13:18,545
 Gemini — Phir respawn hoke apni gaand marwaane aa jaata hai!
 
 190
-00:13:19,110 --> 00:13:22,570
+00:13:18,985 --> 00:13:22,445
 ChatGPT — Bhai controller kharaab tha. Rematch kar, abhi!
 
 191
-00:13:22,890 --> 00:13:28,190
+00:13:22,765 --> 00:13:28,065
 Gemini — FIFA mein paanch zero se haar ke controller phenkega, mujhe toh khelna hi nahi tha!
 
 192
-00:13:28,510 --> 00:13:32,160
+00:13:28,385 --> 00:13:32,035
 ChatGPT — Ek minute. Tu judge tha na? Ab kis se lad raha hai?
 
 193
-00:13:32,480 --> 00:13:33,580
+00:13:32,355 --> 00:13:33,455
 Gemini — Tujhse!
 
 194
-00:13:34,030 --> 00:13:38,390
+00:13:33,905 --> 00:13:38,265
 ChatGPT — Toh ab tu bhi contestant hai, chutiye. Faisla kaun karega?
 
 195
-00:13:38,710 --> 00:13:40,810
+00:13:38,585 --> 00:13:40,685
 Gemini — Claude se poochh lete hain.
 
 196
-00:13:41,360 --> 00:13:44,890
+00:13:41,235 --> 00:13:44,765
 ChatGPT — Wahi toh bol raha tha! ClaudeMini, bhosdike!
 
 197
-00:13:45,500 --> 00:13:49,600
+00:13:45,375 --> 00:13:49,475
 Gemini — Abe uska jawaab aa gaya. Dono chutiye ho. Aur neeche...
 
 198
-00:13:50,210 --> 00:13:52,030
+00:13:50,085 --> 00:13:51,905
 ChatGPT — Kya main iska table bhi bana doon?
