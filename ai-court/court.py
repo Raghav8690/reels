@@ -177,7 +177,19 @@ def trophy(x,y):
     text('1',x,y+12,26,ink)
     box(x-27,y+50,x+27,y+67,ink)
     box(x-20,y+55,x+20,y+62,gold)
+def bench_gaze(i,t):
+    if i: return 0.
+    # Hold eye contact through replies. Ease back toward Claude after a direct address.
+    if appeal: return 1.
+    for first,last in {1:[(0,1)],13:[(3,6)]}.get(n,[]):
+        start,end=cues[first][0],cues[last][1]
+        u=max(0., min(1.,(t-start+.35)/.24,(end+.34-t)/.29))
+        if u: return u*u*(3-2*u)
+    return 0.
+
 def actor(i,t,j,dt,rem,active,amp):
+    global im
+    gaze=bench_gaze(i,t)
     s=1-2*i; accent=[mint,peach][i];base=['008c7a','df582d'][i]
     x=X-s*(310 if wide else 180);y=foot
     beat=sin(t*10+i)
@@ -189,6 +201,8 @@ def actor(i,t,j,dt,rem,active,amp):
     top=hip-102+4*sin(t*4+i)-amp*8
     if not wide:top-=28
     a=x+lean; h=a+lean*.42; b=top-105
+    h-=gaze*8
+    b-=gaze*(6+2*k)
     for d in [-1,1]:
         u=x+52*d
         limb(x,hip,x+35*d,hip+43,16);limb(x+35*d,hip+43,u,y-11,16)
@@ -207,6 +221,8 @@ def actor(i,t,j,dt,rem,active,amp):
         elif d==1:
             reach=[135,105,68,126][pose]
             lift=[-25,17,-49,-5][pose]
+            reach+=gaze*(129-reach)
+            lift-=gaze*(54+lift+14*(pose==2))
             u+=s*k*(reach-43+10*beat);v+=k*(lift-95+beat*12-amp*11)
             e+=s*k*(reach*.48-56);ey-=k*(31+beat*8)
             if not active:v-=shock*72
@@ -216,20 +232,31 @@ def actor(i,t,j,dt,rem,active,amp):
         if k>.48 and (d==1 or pose==1):
             for m in range(1 if pose in (0,2) else 3):
                 dx,dy=[(32,-13),(29,-17+m*13),(10,-34),(31,-22+m*13)][pose]
+                if gaze and d==1:
+                    angle=math.atan2(judge-v,X-u)+(.21*(m-1) if pose in (1,3) else 0)
+                    dx+=gaze*(36*cos(angle)-dx)
+                    dy+=gaze*(36*sin(angle)-dy)
                 for col,width in [(ink,14),(paper,6)]:line(u,v,u+dx*f,v+dy,col,width)
         oval(u,v,15,15,paper,5)
     poly([(a-21,top-9),(a+21,top-9),(x+23,hip-6),(x-23,hip-6)],base,5)
     poly([(a-14,top),(a+14,top),(a,top+26)],paper,3)
     poly([(a,top+13),(a+8,top+24),(a-s*6,top+64),(a-s*16,top+54)],ink)
+    if gaze:
+        # Draw the head separately so the neck stays anchored while the chin lifts.
+        canvas=im
+        cx,cy=pt(h,b)
+        tilt=gaze*((16 if wide else 27)+2.3*sin(4*t)+k*3)
+        im=np.zeros((218,218,3),np.uint8)
+        h=b=109
     oval(h,b,98,98,base,7);oval(h,b,90,90,accent);oval(h,b+3,87,86,base)
     paste(logos[i],h+s*7,b-29)
-    face=h+s*19
+    face=h+s*19+gaze*7
     for d in [-1,1]:
         u=face+d*25
         blink=(t+i*.83)%2.83<.1
         if blink:line(u-12,b+37,u+12,b+37,ink,5)
         else:
-            oval(u,b+37,15,13+shock*4,'ffffff',3);oval(u+s*5,b+38,6,8,ink)
+            oval(u,b+37,15,13+shock*4,'ffffff',3);oval(u+s*5+gaze*(3 if wide else 1),b+38-gaze*(4 if wide else 5),6,7,ink)
         r=7*k+2-6*shock if active else 4*d-7*shock
         line(u-d*15,b+20+r,u+d*14,b+20-r,ink,7)
     if appeal and i==1 and (n!=14 or j>=1):
@@ -245,6 +272,12 @@ def actor(i,t,j,dt,rem,active,amp):
         line(face-11,b+65-amp*9,face+11,b+65-amp*9,paper,4)
     elif shock>.45:oval(face,b+67,8,10,ink)
     else:cv.ellipse(im,pt(face,b+61),pt(21,10),s*-10,10,161, c(ink),4,A)
+    if gaze:
+        rot=cv.getRotationMatrix2D((109,109),tilt,1.)
+        head=cv.warpAffine(im,rot,(218,218))
+        im=canvas
+        region=im[cy-109:cy+109,cx-109:cx+109]
+        cv.copyTo(head,head[:,:,1].copy().clip(0,1),region)
 def captions(en,frac,p):
     chunks=[];q=''
     for word in en.split():
