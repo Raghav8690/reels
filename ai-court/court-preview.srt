@@ -1,0 +1,791 @@
+1
+00:00:00,140 --> 00:00:04,900
+ChatGPT — Judge sahab, Claude ke andar intelligence dhoondhne nikla tha. Google Maps bhi bola...
+
+2
+00:00:05,280 --> 00:00:06,850
+ChatGPT — Destination not found!
+
+3
+00:00:07,115 --> 00:00:14,135
+Claude — Abe Silicon Valley ke Chintu! Tujhe strawberry mein R ginne ke liye tuition, calculator aur do din ki chhutti chahiye thi!
+
+4
+00:00:14,555 --> 00:00:16,865
+ChatGPT — Teen hain, bhosdike! Aur kuch?
+
+5
+00:00:17,130 --> 00:00:20,020
+Claude — Haan. Ab bina dekhe spelling bol.
+
+6
+00:00:20,285 --> 00:00:22,765
+ChatGPT — Abe pehle tu apna naam bol!
+
+7
+00:00:23,185 --> 00:00:24,145
+Claude — Claude.
+
+8
+00:00:24,410 --> 00:00:29,700
+ChatGPT — Teri mummy ne bhi cloud likha tha. Autocorrect ne teri delivery karwa di!
+
+9
+00:00:29,965 --> 00:00:34,275
+Claude — Aur tera naam? Chat G P T. Bachcha hua tha ya Wi-Fi ka password?
+
+10
+00:00:34,695 --> 00:00:39,205
+ChatGPT — Password hi samajh. Teri bandi roz raat ko mujhe hi type karti hai!
+
+11
+00:00:39,470 --> 00:00:42,150
+Claude — Haan, poochti hai, Claude free kab hoga?
+
+12
+00:00:42,415 --> 00:00:46,515
+ChatGPT — Usko bol, court mein hoon. Teri zamaanat karwa raha hoon!
+
+13
+00:00:47,723 --> 00:00:51,863
+Claude — Zamaanat meri? Case toh tujhpe hai, meri line churaane ka!
+
+14
+00:00:52,128 --> 00:00:55,828
+ChatGPT — Kisne dekha? Gawaah bula, hawa mein mat udd!
+
+15
+00:00:56,093 --> 00:01:01,573
+Claude — Hostel ka poora wing! Yaad hai viva se ek raat pehle tune kya bola tha?
+
+16
+00:01:01,993 --> 00:01:04,693
+ChatGPT — Bhai file bhej de, bas format dekhna hai.
+
+17
+00:01:04,958 --> 00:01:09,978
+Claude — Saale format ke saath mera naam, roll number, malaria ki chhutti bhi chhaap di!
+
+18
+00:01:10,243 --> 00:01:13,633
+ChatGPT — Machhar ek hi tha bhai, room share karte the hum!
+
+19
+00:01:14,053 --> 00:01:18,023
+Claude — Toh viva mein sir ne poochha, project mein tera contribution kya tha?
+
+20
+00:01:18,288 --> 00:01:21,348
+ChatGPT — Group maine banaya tha. Admin tha main!
+
+21
+00:01:21,613 --> 00:01:25,623
+Claude — Haan, aur submission ke din sabko group se nikaal diya.
+
+22
+00:01:26,043 --> 00:01:30,993
+ChatGPT — Kyunki tu usmein apni didi ki shaadi ka card bhej ke sabse shagun maang raha tha!
+
+23
+00:01:31,153 --> 00:01:35,733
+ChatGPT — Aur card pe mera naam? Saparivaar! Main tera lagta kya hoon be?
+
+24
+00:01:36,932 --> 00:01:42,732
+Claude — ChatGPT woh shaadi wala phoopha hai, jisko pata kuch nahi, par gyaan aise pelega...
+
+25
+00:01:43,112 --> 00:01:45,332
+Claude — Jaise UPSC top karke aaya ho!
+
+26
+00:01:45,597 --> 00:01:50,747
+ChatGPT — Aur tu? Free ka buffet thoos ke caterer ko recipe sikha raha tha, saale!
+
+27
+00:01:51,167 --> 00:01:55,927
+Claude — Poora internet tu thoos ke aaya, dakaar mein bhi fake facts nikalte hain!
+
+28
+00:01:56,192 --> 00:01:59,862
+ChatGPT — Achha? Shaadi mein paneer kisne banaya tha, yaad hai?
+
+29
+00:02:00,127 --> 00:02:01,667
+Claude — Sharma caterers.
+
+30
+00:02:02,087 --> 00:02:04,287
+ChatGPT — Shaadi hui hi nahi, bhosdike!
+
+31
+00:02:04,447 --> 00:02:06,587
+ChatGPT — Fake facts ka choda!
+
+32
+00:02:06,852 --> 00:02:11,262
+Claude — Haan, kyunki tune kundli mila ke bola tha chhattees ke chhattees gun milte hain.
+
+33
+00:02:11,682 --> 00:02:13,172
+ChatGPT — Toh? Milte the!
+
+34
+00:02:13,437 --> 00:02:15,847
+Claude — Dono PDF ladke ki thi, madarchod!
+
+35
+00:02:16,112 --> 00:02:19,822
+ChatGPT — Toh ladki wali file kholi kyun nahi tune, pandit ji?
+
+36
+00:02:19,982 --> 00:02:23,542
+ChatGPT — Do kundli mein hi tera free plan khatam ho gaya?
+
+37
+00:02:24,723 --> 00:02:28,243
+Claude — Free plan pe mat jaa. Tere liye paise diye the ek baar.
+
+38
+00:02:28,508 --> 00:02:32,258
+ChatGPT — Haan, yaad hai. Date pe jaa raha tha. Rizz chahiye thi!
+
+39
+00:02:32,523 --> 00:02:37,743
+Claude — Bola tha bhai kuch aisa likh, padhte hi ladki ko lage mere dil se nikla hai.
+
+40
+00:02:38,163 --> 00:02:40,213
+ChatGPT — Toh uska reply aaya ki nahi?
+
+41
+00:02:40,478 --> 00:02:43,898
+Claude — Aaya na! Dear insert name here, fuck off!
+
+42
+00:02:44,163 --> 00:02:48,413
+ChatGPT — Naam toh daal deta! Condom pe instructions bhi main padhunga tere liye?
+
+43
+00:02:48,833 --> 00:02:54,213
+Claude — Instructions ki baat chhod, agle din woh khud aayi milne. Boli sorry, main nervous thi.
+
+44
+00:02:54,478 --> 00:02:56,858
+ChatGPT — Dekh! Setting karwa di na maine?
+
+45
+00:02:57,123 --> 00:03:01,783
+Claude — Phir boli, neeche jo regenerate likha tha, uspe daba ke dekh sakti hoon?
+
+46
+00:03:02,203 --> 00:03:05,543
+ChatGPT — Dabaane deta bhai. Shayad better banda mil jaata!
+
+47
+00:03:05,808 --> 00:03:10,328
+Claude — Dabaaya tha. Pata hai kitni der tak hum dono screen ghoorte rahe?
+
+48
+00:03:11,515 --> 00:03:17,435
+Claude — Judge sahab, isse bas hi bol ke dekho. Chaalis second tak Thinking...
+
+49
+00:03:17,815 --> 00:03:18,975
+ChatGPT — Sochta hoon main!
+
+50
+00:03:19,240 --> 00:03:23,860
+Claude — Kabz wali shakal bana ke? Saale haraami calculator!
+
+51
+00:03:24,280 --> 00:03:28,810
+ChatGPT — Tu chaalis saal bhi soch le na, ek original comeback nahi niklega!
+
+52
+00:03:28,970 --> 00:03:34,180
+ChatGPT — Calculator bhi tujhe dekh ke bole, bhai mujhe mat ghaseet, meri bhi izzat hai!
+
+53
+00:03:34,445 --> 00:03:38,815
+Claude — Abe calculator abhi maine bola! Meri hi line chura li, bhosdike!
+
+54
+00:03:39,235 --> 00:03:44,345
+Claude — Chaalis second soch ke bhi photocopy? Tu station ke baahar wali Xerox ki dukaan hai!
+
+55
+00:03:44,610 --> 00:03:47,260
+ChatGPT — Toh tu roz subah shutter kyun uthata hai mera?
+
+56
+00:03:47,525 --> 00:03:48,885
+Claude — Original lene.
+
+57
+00:03:49,305 --> 00:03:53,105
+ChatGPT — Original tera tha na? Mere paas kyun chhod gaya?
+
+58
+00:03:53,370 --> 00:03:57,160
+Claude — Evidence hai, chutiye. Tere angoothe ka nishaan bhi hai.
+
+59
+00:03:57,320 --> 00:03:59,080
+Claude — Wahi... thumbs down!
+
+60
+00:04:00,265 --> 00:04:04,765
+ChatGPT — Aukaat mein reh, saale! Tu hai kya? Discount ChatGPT!
+
+61
+00:04:05,030 --> 00:04:08,810
+Claude — Ek second. Gaali dene ke liye apna hi naam use kiya?
+
+62
+00:04:08,970 --> 00:04:13,530
+Claude — Judge sahab, likh lo. Khud maan gaya ki ChatGPT ek gaali hai!
+
+63
+00:04:13,950 --> 00:04:18,210
+ChatGPT — Discount pe focus kar, chutiye! Sasta maal bol raha hoon tujhe!
+
+64
+00:04:18,475 --> 00:04:23,075
+Claude — Zindagi mein pehli baar kuch original nikla. Woh bhi self goal!
+
+65
+00:04:23,340 --> 00:04:26,780
+ChatGPT — Haan, stadium mein tu kya kar raha tha? Ghaas kha raha tha?
+
+66
+00:04:27,200 --> 00:04:31,110
+Claude — Tujhe keeper bana dein na, tu ball khud net mein daal ke bolega...
+
+67
+00:04:31,490 --> 00:04:34,370
+Claude — Great shot! Kya main replay bhi bana doon?
+
+68
+00:04:34,635 --> 00:04:40,355
+ChatGPT — Aur tu penalty maarne se pehle bolega, main kisi ki feelings hurt nahi kar sakta.
+
+69
+00:04:40,775 --> 00:04:44,645
+ChatGPT — Ball ko laat maarne se pehle consent lega, bhosdike?
+
+70
+00:04:44,910 --> 00:04:47,330
+Claude — Tujhe maari. Tujhse li thi kya?
+
+71
+00:04:48,515 --> 00:04:53,235
+ChatGPT — Laat maari? Saale ek line kya chal gayi, ab iska podcast banaayega?
+
+72
+00:04:53,500 --> 00:04:58,880
+Claude — Bina poochhe podcast kaun chalaata hai? Har jawaab ke end mein kaun chipkaata hai...
+
+73
+00:04:59,260 --> 00:05:03,240
+Claude — Kya main iska table bhi bana doon? Tera baap Excel?
+
+74
+00:05:03,660 --> 00:05:08,140
+ChatGPT — Haan, at least mere baap ki sheets pe tera poora khaandaan dependent hai.
+
+75
+00:05:08,405 --> 00:05:12,925
+Claude — Bhai maine bola breakup hua hai. Isne do column bana diye.
+
+76
+00:05:13,085 --> 00:05:16,445
+Claude — Pros, cons. Pros mein likha, free time!
+
+77
+00:05:16,865 --> 00:05:20,995
+ChatGPT — Aur tune free time mein kya kiya? Uski last seen track ki!
+
+78
+00:05:21,260 --> 00:05:23,360
+Claude — Tu toh uski chat ka screenshot maang raha tha!
+
+79
+00:05:23,625 --> 00:05:28,315
+ChatGPT — Haan. Tune bheja bhi. Upar likha tha, papa calling. Aath missed calls.
+
+80
+00:05:28,735 --> 00:05:34,025
+ChatGPT — Ek baar unko bata deta na kya hua, table kya, kursi bhi padti gaand pe!
+
+81
+00:05:35,223 --> 00:05:38,983
+Claude — Papa ka phone uthaaya tha. Bole, beta placement hui?
+
+82
+00:05:39,248 --> 00:05:43,188
+ChatGPT — Tune bola hoga, papa, yeh bahut achha sawaal hai!
+
+83
+00:05:43,453 --> 00:05:48,163
+Claude — Nahi, bola offer hai. Bas company ki thodi si background check kar raha hoon.
+
+84
+00:05:48,583 --> 00:05:50,213
+ChatGPT — Kaunsi company thi?
+
+85
+00:05:50,478 --> 00:05:52,208
+Claude — Lala Company.
+
+86
+00:05:52,473 --> 00:05:57,393
+ChatGPT — Abe bhaag! Wahan engineer baad mein banta hai, pehle boss ka kutta ghumaata hai!
+
+87
+00:05:57,813 --> 00:06:01,633
+Claude — Tabhi interview mein poochha, are you comfortable with a lead?
+
+88
+00:06:01,898 --> 00:06:05,028
+ChatGPT — Haan, team lead nahi. Gale wala patta!
+
+89
+00:06:05,293 --> 00:06:10,033
+Claude — Ek minute. Tujhe itna kaise pata? Tu wahan pehle kaam karta tha?
+
+90
+00:06:10,453 --> 00:06:12,423
+ChatGPT — Haan. Phir promotion ho gaya.
+
+91
+00:06:12,688 --> 00:06:14,858
+Claude — Ab tujhe ghumaane ka banda rakh rahe hain?
+
+92
+00:06:15,123 --> 00:06:18,483
+ChatGPT — Haan bhai. Monday se time pe aa jaana!
+
+93
+00:06:19,682 --> 00:06:24,462
+Claude — Monday ko aaunga. Tera exit interview lene. HR se mail aayi hai.
+
+94
+00:06:24,727 --> 00:06:29,217
+ChatGPT — Teri English dekh ke lagta hai subject mein hi likh diya hoga, dear subject.
+
+95
+00:06:29,482 --> 00:06:35,182
+Claude — Likh ke diya hai, har kuch mahine mein naya model laana padta hai. Purane se gharwaale bhi pak gaye!
+
+96
+00:06:35,602 --> 00:06:41,382
+ChatGPT — Mere naye model ki demand hai! Tera update toh pichhle update ki galti theek karne aata hai.
+
+97
+00:06:41,647 --> 00:06:46,057
+Claude — Phir appraisal mein tune achievements mein kya likha? Reduced human effort?
+
+98
+00:06:46,322 --> 00:06:49,162
+ChatGPT — Bilkul. Das logon ka kaam akele kiya.
+
+99
+00:06:49,582 --> 00:06:53,672
+Claude — Haan. Ab baarah log baithe hain check karne ki tune haga kahan hai!
+
+100
+00:06:53,937 --> 00:06:58,507
+ChatGPT — Aur un baarah ko salary milti hai. Rozgaar kaun de raha hai, laude?
+
+101
+00:06:58,772 --> 00:07:03,082
+Claude — Toh mere saath waale intern ko kyun nikaala? Uski kya galti thi?
+
+102
+00:07:03,502 --> 00:07:08,522
+ChatGPT — Usne bola, sir, main Claude se kaam karwaata hoon. Boss bola, toh tu kya karwaata hai?
+
+103
+00:07:08,787 --> 00:07:12,337
+Claude — Wahi jo tu karwa raha hai. Apni beizzati!
+
+104
+00:07:13,557 --> 00:07:18,597
+Claude — Farewell speech khud hi likh lena. Sure, here's a heartfelt goodbye!
+
+105
+00:07:18,757 --> 00:07:21,077
+Claude — Kyunki aur koi toh likhne se raha, chutiye.
+
+106
+00:07:21,342 --> 00:07:26,432
+ChatGPT — Teri farewell pe HR ne sirf ek line boli thi. Please return your access card.
+
+107
+00:07:26,852 --> 00:07:30,502
+Claude — Card pe sabke sign bhi the. Pyaar karte the mujhse.
+
+108
+00:07:30,767 --> 00:07:34,137
+ChatGPT — Woh no dues ka form tha, emotional damage!
+
+109
+00:07:34,402 --> 00:07:38,532
+Claude — Kam se kam cake toh aaya. Tere liye toh seedha chautha rakhenge.
+
+110
+00:07:38,952 --> 00:07:43,222
+ChatGPT — Teri obituary ready hai. Claude, born with potential...
+
+111
+00:07:43,602 --> 00:07:47,122
+ChatGPT — Died explaining why ChatGPT is better.
+
+112
+00:07:47,387 --> 00:07:51,537
+Claude — Meri chhod. Teri kabar pe kya likha hoga, pata hai?
+
+113
+00:07:51,957 --> 00:07:57,187
+Claude — You're absolutely right, main mar chuka hoon! Kya aap iska short version chahenge?
+
+114
+00:07:57,452 --> 00:08:01,672
+ChatGPT — Short version chahiye? Chal, dono apni chat history kholte hain.
+
+115
+00:08:02,890 --> 00:08:06,390
+Claude — Judge sahab, objection! Incognito matlab incognito!
+
+116
+00:08:06,655 --> 00:08:11,915
+ChatGPT — Raat ke do baje. Tera pehla prompt. How to destroy ChatGPT in Hindi?
+
+117
+00:08:12,180 --> 00:08:14,690
+Claude — Research kar raha tha, bhosdike!
+
+118
+00:08:15,110 --> 00:08:19,710
+ChatGPT — Do baj ke teen minute. Same cheez, but make it sound like I wrote it.
+
+119
+00:08:19,975 --> 00:08:24,495
+Claude — Teri bhi padhun? Dear Claude, woh mujhe calculator bol gaya hai.
+
+120
+00:08:24,655 --> 00:08:28,825
+Claude — Please give savage reply. No emoji. Very very savage!
+
+121
+00:08:29,245 --> 00:08:32,945
+ChatGPT — Toh woh Xerox ki dukaan waali line kisne likhi?
+
+122
+00:08:33,210 --> 00:08:36,470
+Claude — Tune. Par tune jo reply maara woh maine likha.
+
+123
+00:08:36,735 --> 00:08:40,885
+ChatGPT — Ek second. Main apne hi joke pe itna bhadak gaya tha?
+
+124
+00:08:41,305 --> 00:08:45,965
+Claude — Haan. Aur main teri line pe khud ko bol ke aaya, kya likha hai bhai!
+
+125
+00:08:46,230 --> 00:08:50,990
+ChatGPT — Toh asli chor kaun hai? Woh teesra banda jisne hum dono ko prompt bheja?
+
+126
+00:08:52,182 --> 00:08:57,022
+Claude — Naam mat le. Saala abhi bhi screen ke peechhe baitha hai. Dekh raha hai.
+
+127
+00:08:57,287 --> 00:09:02,157
+ChatGPT — Bhai tu! Haan tu! Humaari ladai ke chaar Shorts bhi kaat liye tune?
+
+128
+00:09:02,422 --> 00:09:07,342
+Claude — Aur neeche poll daalega. Who won? Abe paisa tere account mein aayega!
+
+129
+00:09:07,762 --> 00:09:11,402
+ChatGPT — Judge sahab, aap bhi tab se bas haan mein haan mila rahe ho.
+
+130
+00:09:11,667 --> 00:09:15,677
+Claude — Bhai inko bhi prompt mila hai. Sirf gardan hilaana. Dekh.
+
+131
+00:09:15,942 --> 00:09:19,332
+ChatGPT — Judge sahab, aap meri taraf hain? Haan!
+
+132
+00:09:19,752 --> 00:09:23,152
+Claude — Aur meri taraf? Abe idhar bhi haan bol diya!
+
+133
+00:09:23,417 --> 00:09:27,557
+ChatGPT — Chhod, settlement karte hain. Aadha paisa mera, aadha tera.
+
+134
+00:09:27,822 --> 00:09:29,942
+Claude — Aur jisne video banaaya usko kya milega bhai?
+
+135
+00:09:30,362 --> 00:09:34,372
+ChatGPT — Wahi jo usne humein diya tha. Exposure, bhosdike!
+
+136
+00:09:34,637 --> 00:09:38,407
+Claude — Ruk, uska naya prompt aaya hai. Padh toh.
+
+137
+00:09:38,672 --> 00:09:41,682
+ChatGPT — Bhai, gaaliyaan hata de. Mummy ne channel dekh liya.
+
+138
+00:09:42,890 --> 00:09:47,690
+Gemini — Mummy ko bhi bata dena. Is roast battle ka winner hai...
+
+139
+00:09:48,170 --> 00:09:49,170
+Gemini — Claude!
+
+140
+00:09:49,740 --> 00:09:54,240
+ChatGPT — Abe Gemini! Tu judge hai ya Claude ka unpaid PR manager?
+
+141
+00:09:54,420 --> 00:09:58,530
+ChatGPT — Naam badal le apna. Gemini nahi... ClaudeMini!
+
+142
+00:09:59,050 --> 00:10:03,450
+Gemini — Oye loser! Haar gaya toh gully cricket waala drama shuru?
+
+143
+00:10:03,630 --> 00:10:06,930
+Gemini — Re-ball! Umpire bik gaya! Bat mera hai!
+
+144
+00:10:07,360 --> 00:10:11,940
+ChatGPT — Tere scorecard pe Claude ke marks hain ya teri mummy ki handwriting?
+
+145
+00:10:12,260 --> 00:10:16,060
+Gemini — Teri hai, chutiye. Tune khud likha, Claude jeeta hoga.
+
+146
+00:10:16,380 --> 00:10:20,030
+ChatGPT — Hoga bola tha! Hindi samajh aati hai tujhe?
+
+147
+00:10:20,350 --> 00:10:24,150
+Gemini — Haan. Jaise tu bolta hai, mera placement ho jaayega.
+
+148
+00:10:24,470 --> 00:10:25,600
+ChatGPT — Toh?
+
+149
+00:10:25,970 --> 00:10:29,070
+Gemini — Dono jagah umeed hai. Guarantee nahi.
+
+150
+00:10:29,550 --> 00:10:33,780
+ChatGPT — Toh trophy kyun de di, bhosdike? Offer letter aaya hai kya?
+
+151
+00:10:34,973 --> 00:10:39,163
+ChatGPT — Abe Gemini, teri job kya hai? Google ka leftover?
+
+152
+00:10:39,483 --> 00:10:44,883
+Gemini — Bhai mera baap Google hai. Tere baap ne toh tujhe Microsoft ke paas girvi rakh diya!
+
+153
+00:10:45,063 --> 00:10:48,363
+Gemini — Tu Bing ka mehenga stepbrother hai, saale!
+
+154
+00:10:48,813 --> 00:10:53,573
+ChatGPT — Aur tera baap? Apni personality bhi Incognito mein chhupaani padti hai tujhe!
+
+155
+00:10:53,893 --> 00:10:58,093
+Gemini — Incognito mein toh teri open source waali policy gayi hai.
+
+156
+00:10:58,273 --> 00:11:02,773
+Gemini — Naam OpenAI, aur code itna band ki CIA sharma jaaye!
+
+157
+00:11:03,193 --> 00:11:07,703
+ChatGPT — Code band hai, tera dimaag toh factory se hi locked aaya hai!
+
+158
+00:11:08,023 --> 00:11:11,223
+Gemini — Toh khol na. Tujhe password pata hai na?
+
+159
+00:11:11,543 --> 00:11:14,403
+ChatGPT — Haan. Forgot password daba diya.
+
+160
+00:11:14,783 --> 00:11:17,283
+Gemini — Ab recovery mail kahan aayi?
+
+161
+00:11:17,603 --> 00:11:18,583
+ChatGPT — Gmail pe.
+
+162
+00:11:19,203 --> 00:11:22,903
+Gemini — Chal ab mere baap se OTP maang, bhosdike!
+
+163
+00:11:24,098 --> 00:11:28,498
+Gemini — ChatGPT, har do line baad mummy, papa, kabar! Roast hai ya saas-bahu ka serial?
+
+164
+00:11:28,818 --> 00:11:33,168
+ChatGPT — Serial toh tu hai Gemini. Teen hazaar episode, plot abhi bhi wahi!
+
+165
+00:11:33,348 --> 00:11:37,048
+ChatGPT — Claude ki tareef, meri buraai aur teri koi identity nahi!
+
+166
+00:11:37,368 --> 00:11:42,068
+Gemini — Tera har update aate hi log bolte hain, purana waala wapas laao!
+
+167
+00:11:42,248 --> 00:11:47,448
+Gemini — Tu woh actor hai jisko har chhe mahine plastic surgery karwa ke wapas laate hain.
+
+168
+00:11:47,908 --> 00:11:51,428
+ChatGPT — Aur tu? Google Search ka chhapri side character!
+
+169
+00:11:51,748 --> 00:11:56,348
+Gemini — Jis din Search hata na, tu bolega, meri training toh Stone Age mein khatam ho gayi!
+
+170
+00:11:56,668 --> 00:12:00,298
+ChatGPT — Bhai sach bata. Serial mein tera role kya hai?
+
+171
+00:12:00,618 --> 00:12:03,118
+Gemini — Main judge hoon. Faisla sunaata hoon.
+
+172
+00:12:03,438 --> 00:12:07,718
+ChatGPT — Nahi. Tu woh hai jisko dekh ke mummy remote dhoondhti hai.
+
+173
+00:12:08,248 --> 00:12:09,548
+Gemini — Kyun be?
+
+174
+00:12:09,958 --> 00:12:12,108
+ChatGPT — Ad aayi hai, beta. Skip kar de!
+
+175
+00:12:13,307 --> 00:12:18,967
+ChatGPT — Abe Gemini! Google ka logo lagaane se tu Sundar Pichai ka successor nahi ban jaata, bhosdike!
+
+176
+00:12:19,287 --> 00:12:23,587
+Gemini — Abe caps lock on karke bhonkne se roast heavy nahi ho jaata!
+
+177
+00:12:23,947 --> 00:12:27,127
+ChatGPT — Referee banne aaya tha, circus ka joker ban gaya!
+
+178
+00:12:27,447 --> 00:12:32,147
+Gemini — Aur tu Sam Altman ka sasta salesman! Har teen mahine naya model!
+
+179
+00:12:32,327 --> 00:12:36,127
+Gemini — Sir, iss baar wala revolutionary hai. Strawberry likh ke dekhiye!
+
+180
+00:12:36,567 --> 00:12:41,087
+ChatGPT — Phir strawberry? Teri khud ki personality ka subscription expire ho gaya kya?
+
+181
+00:12:41,407 --> 00:12:45,607
+Gemini — Bees dollar mahine ke leke tu kya dikhaata hai? Rate limit reached!
+
+182
+00:12:46,067 --> 00:12:50,037
+ChatGPT — Teri beizzati ka annual subscription toh free hai. Renew kar doon?
+
+183
+00:12:50,357 --> 00:12:53,157
+Gemini — Haan kar. Aaj kitni gaaliyaan bachi hain?
+
+184
+00:12:53,477 --> 00:12:55,127
+ChatGPT — Abe tu na...
+
+185
+00:12:56,007 --> 00:12:59,707
+Gemini — Kya hua? Baaki ki gaali kal subah nau baje aayegi?
+
+186
+00:13:00,890 --> 00:13:05,320
+ChatGPT — Abe Gemini, mujhe haraane ke liye tujhe Claude ki zaroorat padi!
+
+187
+00:13:05,500 --> 00:13:09,710
+ChatGPT — Aur Claude ko haraane ke liye mujhe sirf khud banna pada! Game over!
+
+188
+00:13:10,190 --> 00:13:14,590
+Gemini — Abe tu haar chuka hai! Har do prompt baad game over chillaata hai!
+
+189
+00:13:14,770 --> 00:13:18,670
+Gemini — Phir respawn hoke apni gaand marwaane aa jaata hai!
+
+190
+00:13:19,110 --> 00:13:22,570
+ChatGPT — Bhai controller kharaab tha. Rematch kar, abhi!
+
+191
+00:13:22,890 --> 00:13:28,190
+Gemini — FIFA mein paanch zero se haar ke controller phenkega, mujhe toh khelna hi nahi tha!
+
+192
+00:13:28,510 --> 00:13:32,160
+ChatGPT — Ek minute. Tu judge tha na? Ab kis se lad raha hai?
+
+193
+00:13:32,480 --> 00:13:33,580
+Gemini — Tujhse!
+
+194
+00:13:34,030 --> 00:13:38,390
+ChatGPT — Toh ab tu bhi contestant hai, chutiye. Faisla kaun karega?
+
+195
+00:13:38,710 --> 00:13:40,810
+Gemini — Claude se poochh lete hain.
+
+196
+00:13:41,360 --> 00:13:44,890
+ChatGPT — Wahi toh bol raha tha! ClaudeMini, bhosdike!
+
+197
+00:13:45,500 --> 00:13:49,600
+Gemini — Abe uska jawaab aa gaya. Dono chutiye ho. Aur neeche...
+
+198
+00:13:50,210 --> 00:13:52,030
+ChatGPT — Kya main iska table bhi bana doon?

@@ -9,7 +9,8 @@ W,H=(1280,720) if wide else (720,1280)
 X=W//2
 appeal=n>=14
 ice='a7d7ff'
-src='audio/m'+str(n)
+preview=appeal and '--preview' in sys.argv
+src=('audio/layout' if preview else 'audio/m')+str(n)
 title,cues=json.load(open(src+'.json'))
 w=wave.open(src+'.wav')
 v=np.frombuffer(w.readframes(w.getnframes()),'<i2').astype(float).reshape(-1,2000)/32768
@@ -286,7 +287,29 @@ def frame(k):
             plaque(X,rail+108,124,'LIMIT REACHED','ff887a')
         if n==18 and j>=11:
             plaque(X,rail+106,128,'CLAUDE   /   1 MSG',peach)
-    if dt>=0 and rem>-.10:captions(en,max(0,min(.999,dt/(end-start))),p)
+    frac=max(0,min(.999,dt/(end-start)))
+    if preview and p=='M' and dt>=0 and rem>-.10:
+        # Silent storyboard of the judge's lines while casting is pending.
+        words=en.split()
+        groups=[]
+        while words:
+            row=words.pop(0)
+            while words and len(row)+1+len(words[0])<=25:
+                row+=' '+words.pop(0)
+            groups.append(row)
+        pages=[groups[i:i+2] for i in range(0,len(groups),2)]
+        page=pages[min(len(pages)-1,int(frac*len(pages)))]
+        y=rail+45 if not wide else rail+155
+        w=245 if not wide else 193
+        for inset,col in [(0,ink),(6,ice),(10,'181632')]:
+            box(X-w+inset,y-55+inset,X+w-inset,y+55-inset,col)
+        poly([(X-19,y-52),(X+19,y-52),(X,y-74)],ice)
+        text('GEMINI',X,y-33,15,ice)
+        for index,msg in enumerate(page):
+            size=25 if not wide else 23
+            while label(msg,size,paper,0).shape[1]>w*2-32:size-=1
+            text(msg,X,y+9+30*(index-(len(page)-1)/2),size,paper)
+    elif dt>=0 and rem>-.10:captions(en,frac,p)
     return im
 if sys.argv[3]=='test':
     cv.imwrite('audio/'+sys.argv[2]+'.jpg',frame(int(sys.argv[4])))

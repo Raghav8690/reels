@@ -33,14 +33,14 @@ def voice(p,n):
         z[:720]*=np.linspace(0,1,720)
         z[-960:]*=np.linspace(1,0,960)
         yield z*.19/q
-def mix(n):
+def mix(n,preview=False):
     lines=open(str(n)+'.txt').read().strip().splitlines()
     title=lines.pop(0)
     src={p:voice(p,n) for p in 'GCM'}
     parts=[]; cues=[]; t=.14
     for j,line in enumerate(lines):
         p,s,en,hi=line.split('|')
-        z=next(src[p])
+        z=np.zeros(round(float(s)*R)) if preview and p=="M" else next(src[p])
         switch=j+1<len(lines) and lines[j+1][0]!=p
         pause=(.265 if switch else .16) if n<14 else (.32 if switch else .18)
         beats={14:{0:.48,1:.57,3:.52,5:.43,10:.37,11:.48},
@@ -63,10 +63,12 @@ def mix(n):
     for ms,gain in [(31,.052),(49,.034),(72,.02),(101,.014)]:
         a[48*ms:]+=dry[:-48*ms]*gain
     a=np.tanh(a*1.32)
-    name='audio/m'+str(n)
+    name=('audio/layout' if preview else 'audio/m')+str(n)
     with wave.open(name+'.wav','wb') as w:
         w.setparams((1,2,R,0,'NONE',''))
         w.writeframes((a*31800).astype('<i2').tobytes())
     json.dump([title,cues],open(name+'.json','w'))
     print(n,title,len(a)/R)
-for n in sys.argv[1:]:mix(int(n))
+if __name__=='__main__':
+    for n in sys.argv[1:]:
+        if n!='--preview':mix(int(n),'--preview' in sys.argv)
