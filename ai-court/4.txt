@@ -1,0 +1,12 @@
+DISCOUNT CHATGPT
+G|4.4|Aukaat mein reh, saale! Tu hai kya? Discount ChatGPT!|औकात में रह साले! तू है क्या? डिस्काउंट चैट जी पी टी!
+C|3.6|Ek second. Gaali dene ke liye apna hi naam use kiya?|एक सेकंड। गाली देने के लिए अपना ही नाम यूज़ किया?
+C|4.6|Judge sahab, likh lo. Khud maan gaya ki ChatGPT ek gaali hai!|जज साहब लिख लो। खुद मान गया कि चैट जी पी टी एक गाली है!
+G|4.3|Discount pe focus kar, chutiye! Sasta maal bol raha hoon tujhe!|डिस्काउंट पे फोकस कर चूतिये! सस्ता माल बोल रहा हूँ तुझे!
+C|4.6|Zindagi mein pehli baar kuch original nikla. Woh bhi self goal!|ज़िंदगी में पहली बार कुछ ओरिजिनल निकला। वो भी सेल्फ गोल!
+G|3.4|Haan, stadium mein tu kya kar raha tha? Ghaas kha raha tha?|हाँ स्टेडियम में तू क्या कर रहा था? घास खा रहा था?
+C|3.9|Tujhe keeper bana dein na, tu ball khud net mein daal ke bolega...|तुझे कीपर बना दें ना, तू बॉल खुद नेट में डाल के बोलेगा...
+C|2.9|Great shot! Kya main replay bhi bana doon?|ग्रेट शॉट! क्या मैं रीप्ले भी बना दूँ?
+G|5.8|Aur tu penalty maarne se pehle bolega, main kisi ki feelings hurt nahi kar sakta.|और तू पेनल्टी मारने से पहले बोलेगा, मैं किसी की फीलिंग्स हर्ट नहीं कर सकता।
+G|4.2|Ball ko laat maarne se pehle consent lega, bhosdike?|बॉल को लात मारने से पहले कन्सेंट लेगा भोसड़ीके?
+C|2.8|Tujhe maari. Tujhse li thi kya?|तुझे मारी। तुझसे ली थी क्या?
