@@ -1,0 +1,12 @@
+CAPS LOCK
+G|5.7|Abe Gemini! Google ka logo lagaane se tu Sundar Pichai ka successor nahi ban jaata, bhosdike!|अबे जेमिनाई! गूगल का लोगो लगाने से तू सुंदर पिचाई का सक्सेसर नहीं बन जाता भोसड़ीके!
+M|4.3|Abe caps lock on karke bhonkne se roast heavy nahi ho jaata!|अबे कैप्स लॉक ऑन करके भौंकने से रोस्ट हेवी नहीं हो जाता!
+G|3.2|Referee banne aaya tha, circus ka joker ban gaya!|रेफ़री बनने आया था, सर्कस का जोकर बन गया!
+M|4.7|Aur tu Sam Altman ka sasta salesman! Har teen mahine naya model!|और तू सैम ऑल्टमैन का सस्ता सेल्समैन! हर तीन महीने नया मॉडल!
+M|3.8|Sir, iss baar wala revolutionary hai. Strawberry likh ke dekhiye!|सर इस बार वाला रेवोल्यूशनरी है। स्ट्रॉबेरी लिख के देखिए!
+G|4.6|Phir strawberry? Teri khud ki personality ka subscription expire ho gaya kya?|फिर स्ट्रॉबेरी? तेरी खुद की पर्सनैलिटी का सब्सक्रिप्शन एक्सपायर हो गया क्या?
+M|4.2|Bees dollar mahine ke leke tu kya dikhaata hai? Rate limit reached!|बीस डॉलर महीने के लेके तू क्या दिखाता है? रेट लिमिट रीच्ड!
+G|4.7|Teri beizzati ka annual subscription toh free hai. Renew kar doon?|तेरी बेइज़्ज़ती का ऐनुअल सब्सक्रिप्शन तो फ्री है। रिन्यू कर दूँ?
+M|2.8|Haan kar. Aaj kitni gaaliyaan bachi hain?|हाँ कर। आज कितनी गालियाँ बची हैं?
+G|1.6|Abe tu na...|अबे तू ना...
+M|3.7|Kya hua? Baaki ki gaali kal subah nau baje aayegi?|क्या हुआ? बाकी की गाली कल सुबह नौ बजे आएगी?

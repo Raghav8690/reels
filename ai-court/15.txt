@@ -1,0 +1,13 @@
+GOOGLE KA LEFTOVER
+G|4.1|Abe Gemini, teri job kya hai? Google ka leftover?|अबे जेमिनाई, तेरी जॉब क्या है? गूगल का लेफ्टओवर?
+M|5.4|Bhai mera baap Google hai. Tere baap ne toh tujhe Microsoft ke paas girvi rakh diya!|भाई मेरा बाप गूगल है। तेरे बाप ने तो तुझे माइक्रोसॉफ्ट के पास गिरवी रख दिया!
+M|3.3|Tu Bing ka mehenga stepbrother hai, saale!|तू बिंग का महँगा स्टेप ब्रदर है साले!
+G|4.7|Aur tera baap? Apni personality bhi Incognito mein chhupaani padti hai tujhe!|और तेरा बाप? अपनी पर्सनैलिटी भी इनकॉग्निटो में छुपानी पड़ती है तुझे!
+M|4.2|Incognito mein toh teri open source waali policy gayi hai.|इनकॉग्निटो में तो तेरी ओपन सोर्स वाली पॉलिसी गई है।
+M|4.5|Naam OpenAI, aur code itna band ki CIA sharma jaaye!|नाम ओपन ए आई, और कोड इतना बंद कि सी आई ए शर्मा जाए!
+G|4.4|Code band hai, tera dimaag toh factory se hi locked aaya hai!|कोड बंद है, तेरा दिमाग तो फैक्ट्री से ही लॉक्ड आया है!
+M|3.2|Toh khol na. Tujhe password pata hai na?|तो खोल ना। तुझे पासवर्ड पता है ना?
+G|2.8|Haan. Forgot password daba diya.|हाँ। फ़ॉरगॉट पासवर्ड दबा दिया।
+M|2.5|Ab recovery mail kahan aayi?|अब रिकवरी मेल कहाँ आई?
+G|1.3|Gmail pe.|जीमेल पे।
+M|3.7|Chal ab mere baap se OTP maang, bhosdike!|चल अब मेरे बाप से ओ टी पी माँग भोसड़ीके!

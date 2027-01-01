@@ -1,0 +1,13 @@
+SAAS BAHU AI
+M|4.4|ChatGPT, har do line baad mummy, papa, kabar! Roast hai ya saas-bahu ka serial?|चैट जी पी टी, हर दो लाइन बाद मम्मी, पापा, कब्र! रोस्ट है या सास बहू का सीरियल?
+G|4.3|Serial toh tu hai Gemini. Teen hazaar episode, plot abhi bhi wahi!|सीरियल तो तू है जेमिनाई। तीन हज़ार एपिसोड, प्लॉट अभी भी वही!
+G|3.6|Claude ki tareef, meri buraai aur teri koi identity nahi!|क्लॉड की तारीफ़, मेरी बुराई और तेरी कोई आइडेंटिटी नहीं!
+M|4.7|Tera har update aate hi log bolte hain, purana waala wapas laao!|तेरा हर अपडेट आते ही लोग बोलते हैं, पुराना वाला वापस लाओ!
+M|5.2|Tu woh actor hai jisko har chhe mahine plastic surgery karwa ke wapas laate hain.|तू वो ऐक्टर है जिसको हर छह महीने प्लास्टिक सर्जरी करवा के वापस लाते हैं।
+G|3.5|Aur tu? Google Search ka chhapri side character!|और तू? गूगल सर्च का छपरी साइड कैरेक्टर!
+M|4.6|Jis din Search hata na, tu bolega, meri training toh Stone Age mein khatam ho gayi!|जिस दिन सर्च हटा ना, तू बोलेगा मेरी ट्रेनिंग तो स्टोन एज में खत्म हो गई!
+G|3.6|Bhai sach bata. Serial mein tera role kya hai?|भाई सच बता। सीरियल में तेरा रोल क्या है?
+M|2.5|Main judge hoon. Faisla sunaata hoon.|मैं जज हूँ। फ़ैसला सुनाता हूँ।
+G|4.1|Nahi. Tu woh hai jisko dekh ke mummy remote dhoondhti hai.|नहीं। तू वो है जिसको देख के मम्मी रिमोट ढूँढती है।
+M|1.3|Kyun be?|क्यों बे?
+G|3.2|Ad aayi hai, beta. Skip kar de!|ऐड आई है बेटा। स्किप कर दे!

@@ -7,7 +7,7 @@ def read(name):
 def rms(a,n=480):
     return np.sqrt(np.mean(a[:len(a)//n*n].reshape(-1,n)**2,axis=1))
 def voice(p,n):
-    f='audio/'+(('Gb' if n==9 else 'Ga') if p=='G' else 'C')+str(n)
+    f='audio/'+(('Gb' if n in (9,15,18) else 'Ga') if p=='G' else ('Ma' if p=='M' else 'C'))+str(n)
     a=read(f+'.wav')
     ts=json.load(open(f+'.json'))
     vol=rms(a)
@@ -19,6 +19,11 @@ def voice(p,n):
     cuts.append(len(a))
     for l,h in zip(cuts,cuts[1:]):
         z=a[l:h]
+        # A cut must be quiet on both sides, even before the fade.
+        if n>=14:
+            assert min(len(z),R)>R*.25
+            for edge in [z[:960],z[-960:]]:
+                if abs(edge).max()>.023: raise ValueError((p,n,l/R,h/R,'check cut'))
         if p=='G' and n==8 and l < 17*R < h:
             z=np.r_[a[l:int(16.68*R)],a[int(17.78*R):h]]
         v=rms(z)
@@ -31,18 +36,26 @@ def voice(p,n):
 def mix(n):
     lines=open(str(n)+'.txt').read().strip().splitlines()
     title=lines.pop(0)
-    src={p:voice(p,n) for p in 'GC'}
+    src={p:voice(p,n) for p in 'GCM'}
     parts=[]; cues=[]; t=.14
     for j,line in enumerate(lines):
         p,s,en,hi=line.split('|')
         z=next(src[p])
-        pause=.085 if len(en)>19 else .13
+        switch=j+1<len(lines) and lines[j+1][0]!=p
+        pause=(.265 if switch else .16) if n<14 else (.32 if switch else .18)
+        beats={14:{0:.48,1:.57,3:.52,5:.43,10:.37,11:.48},
+               15:{2:.45,5:.42,8:.38,10:.62},
+               16:{4:.46,9:.53,10:.41},
+               17:{1:.36,4:.44,6:.46,9:.88},
+               18:{1:.48,3:.44,7:.45,9:.55,10:.61,11:.61}}
         if j==len(lines)-1:pause=1.04
-        elif en.endswith('...'):pause=.23
-        elif j in (2,5,8):pause=.31
+        elif n>=14:pause=beats[n].get(j,pause)
+        elif en.endswith('...'):pause=.38
+        elif j in (2,5,8):pause=.42
         parts.append((t,z))
         cues.append([round(t,3),round(t+len(z)/R,3),p,en])
         t+=len(z)/R+pause
+    if n>=14: assert t<59.95,t
     a=np.zeros(int(np.ceil(t*24))*2000)
     for t,z in parts:a[round(t*R):round(t*R)+len(z)]+=z
     # Low, short reflections keep both at the same bench distance.

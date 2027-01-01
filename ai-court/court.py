@@ -1,11 +1,14 @@
 import cv2 as cv,numpy as np,sys,math,wave,json,functools,subprocess as sp,os
-from sequence import order
+from sequence import order,appeal
+order=order+appeal
 from PIL import Image,ImageDraw,ImageFont
 from math import sin,cos,pi
 cv.setNumThreads(1)
 n=int(sys.argv[1]); wide=sys.argv[2]=='wide'
 W,H=(1280,720) if wide else (720,1280)
 X=W//2
+appeal=n>=14
+ice='a7d7ff'
 src='audio/m'+str(n)
 title,cues=json.load(open(src+'.json'))
 w=wave.open(src+'.wav')
@@ -98,8 +101,8 @@ for s in [-1,1]:
 if not wide:
     trim(161)
     box(0,24,W,161,'221529')
-    text('CHATGPT',154,74,43,mint);text('VS',360,74,31,gold);text('CLAUDE',552,74,43,peach)
-    text('CASE %02d    /    '%n+title,X,128,25)
+    text('CHATGPT',154,74,43,mint);text('VS',360,74,31,gold);text('GEMINI' if appeal else 'CLAUDE',552,74,43,ice if appeal else peach)
+    text('CASE %02d    /    '%(n-9 if appeal else n)+title,X,128,25)
 
 for s in [-1,1]:
     x=X+s*(310 if wide else 180)
@@ -118,11 +121,61 @@ for i,name in enumerate(['openai','claude-color','gemini-color']):
 def limb(x,y,u,v,d):
     line(x,y,u,v,ink,d)
     oval(u,v,d//2,d//2,ink)
-def judgehead(t,dt):
+def judgehead(t,dt,p,amp,j,rem):
     nod=(1-cos(min(2*pi,max(0,dt-.12)*8)))*5
     y=judge+nod
-    oval(X,y,65,65,paper,6);paste(logos[2],X,y-9)
-    for s in [-1,1]:oval(X+s*13,y+33,4,5 if t%3>.12 else 1,ink)
+    if not appeal:
+        oval(X,y,65,65,paper,6);paste(logos[2],X,y-9)
+        for side in [-1,1]:oval(X+side*13,y+33,4,5 if t%3>.12 else 1,ink)
+        return
+    active=p=='M'
+    k=max(0,min(1,dt*5,rem*5+0.7)) if active else 0
+    focus=1 if n==14 and j<2 else -1
+    x=X+focus*(k*12+sin(t*3)*3)
+    y+=4-amp*6*k
+    # Raise the gavel and point across the bench on stressed words.
+    for side in [-1,1]:
+        reach=k if side==focus else k*.38
+        sy=judge+81
+        ex=X+side*99
+        ey=sy+7-reach*17
+        hx=ex+side*(15+46*reach)
+        hy=sy+4-reach*(75+12*sin(8*t))
+        limb(X+side*44,sy-16,ex,ey,21)
+        limb(ex,ey,hx,hy,17)
+        if side==1:
+            line(hx,hy+8,hx+4,hy-49,ink,11)
+            line(hx,hy+6,hx+4,hy-49,'ad5938',5)
+            box(hx-22,hy-58,hx+30,hy-32,ink)
+            box(hx-18,hy-54,hx+26,hy-36,'ae5233')
+            box(hx-6,hy-54,hx+13,hy-36,gold)
+        elif k>.48:
+            limb(hx,hy,hx-33,hy+18,14)
+            line(hx,hy,hx-33,hy+18,paper,7)
+        oval(hx,hy,14,15,paper,4)
+    oval(x,y,80,80,'5c6ef3',6)
+    oval(x,y,72,72,'f8f4ff')
+    paste(logos[2],x,y-28)
+    for side in [-1,1]:
+        u=x+side*20
+        oval(u,y+24,12,10 if t%3>.10 else 2,'ffffff',3)
+        if t%3>.1:oval(u+focus*4,y+26,5,7,ink)
+        line(u-side*13,y+10+k*5,u+side*12,y+9-k*6,ink,6)
+    if active and amp>.07:
+        oval(x,y+49,14+amp*4,4+amp*10,ink)
+        line(x-8,y+47-amp*6,x+8,y+47-amp*6,paper,3)
+        if amp>.5:oval(x,y+55,8,3,'ff5685')
+    else:cv.ellipse(im,pt(x,y+44),pt(16,9),-10,5,162,c(ink),4,A)
+def trophy(x,y):
+    for side in [-1,1]:
+        oval(x+side*28,y+8,15,18,gold,4)
+        oval(x+side*28,y+8,7,9,ink)
+    line(x,y+18,x,y+57,ink,17);line(x,y+18,x,y+57,gold,10)
+    poly([(x-32,y-8),(x+32,y-8),(x+23,y+23),(x,y+38),(x-23,y+23)],'ffb727',5)
+    line(x-26,y-2,x+26,y-2,'fff7a8',5)
+    text('1',x,y+12,26,ink)
+    box(x-27,y+50,x+27,y+67,ink)
+    box(x-20,y+55,x+20,y+62,gold)
 def actor(i,t,j,dt,rem,active,amp):
     s=1-2*i; accent=[mint,peach][i];base=['008c7a','df582d'][i]
     x=X-s*(310 if wide else 180);y=foot
@@ -145,7 +198,12 @@ def actor(i,t,j,dt,rem,active,amp):
         f=d*s
         e=a+f*56; ey=top+52
         u=a+f*43; v=top+95
-        if d==1:
+        won=appeal and i==1 and d==1 and (n!=14 or j>=1)
+        if won:
+            u=a-100;v=top+35+sin(t*4)*6
+            e=a-44;ey=top+62
+            trophy(u,v-46)
+        elif d==1:
             reach=[135,105,68,126][pose]
             lift=[-25,17,-49,-5][pose]
             u+=s*k*(reach-43+10*beat);v+=k*(lift-95+beat*12-amp*11)
@@ -173,6 +231,13 @@ def actor(i,t,j,dt,rem,active,amp):
             oval(u,b+37,15,13+shock*4,'ffffff',3);oval(u+s*5,b+38,6,8,ink)
         r=7*k+2-6*shock if active else 4*d-7*shock
         line(u-d*15,b+20+r,u+d*14,b+20-r,ink,7)
+    if appeal and i==1 and (n!=14 or j>=1):
+        for sign in (-1,1):
+            u=face+sign*24
+            box(u-22,b+25,u+22,b+42,ink)
+            oval(u,b+40,22,14,ink)
+            line(u-10,b+44,u+1,b+31,'716995',4)
+        line(face-15,b+32,face+15,b+32,ink,6)
     if active and amp>.09:
         oval(face,b+66,18+amp*5,5+amp*14,ink)
         if amp>.42:oval(face,b+71+amp*5,11,4,'fe6675')
@@ -190,16 +255,16 @@ def captions(en,frac,p):
     msg=chunks[min(idx,len(chunks)-1)]
     size=41 if wide else 46
     while label(msg,size,paper,5).shape[1]> (820 if wide else W-92):size-=2
-    text(msg,X,674 if wide else 1068,size,mint if p=='G' else peach,5)
+    text(msg,X,674 if wide else 1068,size,{'G':mint,'M':ice,'C':peach}[p],5)
 def frame(k):
     global im
     im=bg.copy();t=k/24
     j=max(i for i,row in enumerate(cues) if row[0]<=t or i==0)
     start,end,p,en=cues[j];dt=t-start;rem=end-t
     if n==13 and j in [4,5,6]:
-        judgehead(t,max(0,1.26-rem))
+        judgehead(t,max(0,1.26-rem),p,0,j,rem)
     else:
-        judgehead(t,dt)
+        judgehead(t,dt,p,min(1,vol[k]*4),j,rem)
     for i in [0,1]:
         actor(i,t,j,dt,rem,'GC'[i]==p,min(1,vol[k]*4) if 'GC'[i]==p else 0)
     if wide:
@@ -208,19 +273,24 @@ def frame(k):
         if j%3!=0 or j+1==len(cues):
             scale=1+strength**2*(3-2*strength)*.085
             dx=round(W-W/scale); dy=round(H-H/scale)
-            left=round(dx*(.19 if p=='G' else .81))
-            top=round(dy*.27)
+            left=round(dx*(.19 if p=='G' else (.5 if p=='M' else .81)))
+            top=round(dy*(.05 if appeal else .27))
             im=cv.resize(im[top:top+H-dy,left:left+W-dx],(W,H))
 
         plaque(130,647,86,'CHATGPT',mint)
         plaque(W-130,647,86,'CLAUDE',peach)
         text('AI COURT   /   %02d'%(order.index(n)+1),152,51,22,paper,4)
         text(title,W-195,51,21,gold,4)
-    captions(en,max(0,min(.999,dt/(end-start))),p)
+    if appeal:
+        if n==17 and j==9 and rem<.22:
+            plaque(X,rail+108,124,'LIMIT REACHED','ff887a')
+        if n==18 and j>=11:
+            plaque(X,rail+106,128,'CLAUDE   /   1 MSG',peach)
+    if dt>=0 and rem>-.10:captions(en,max(0,min(.999,dt/(end-start))),p)
     return im
 if sys.argv[3]=='test':
     cv.imwrite('audio/'+sys.argv[2]+'.jpg',frame(int(sys.argv[4])))
 else:
-    proc=sp.Popen(['../.bin/ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r','24','-i','-','-i',src+'.wav','-c:v','libx264','-threads','3','-preset','veryfast','-crf','19','-pix_fmt','yuv420p','-c:a','aac','-b:a','160k','-movflags','+faststart',sys.argv[3]],stdin=sp.PIPE)
+    proc=sp.Popen(['../.bin/ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r','24','-i','-','-i',src+'.wav','-c:v','libx264','-threads','3','-preset','veryfast','-crf','22','-pix_fmt','yuv420p','-c:a','aac','-b:a','160k','-movflags','+faststart',sys.argv[3]],stdin=sp.PIPE)
     for k in range(len(vol)):proc.stdin.write(frame(k).tobytes())
     proc.stdin.close();sys.exit(proc.wait())

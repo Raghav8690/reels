@@ -1,4 +1,7 @@
 from sequence import order
+import sys
+from sequence import appeal
+if "--original" not in sys.argv: order=order+appeal
 import wave, json, subprocess as sp
 def stamp(t):
     ms=round(t*1000)
@@ -21,11 +24,11 @@ with wave.open('audio/full.wav','wb') as out,open('audio/list','w') as files,ope
         print(stamp(clock)[3:8],title.title().replace('Chatgpt','ChatGPT'),file=chapter)
         for a,b,p,en in cues:
             idx+=1
-            print(idx,stamp(clock+a)+' --> '+stamp(clock+b),('ChatGPT' if p=='G' else 'Claude')+' — '+en+'\n',sep='\n',file=sub)
+            print(idx,stamp(clock+a)+' --> '+stamp(clock+b),{'G':'ChatGPT','M':'Gemini','C':'Claude'}[p]+' — '+en+'\n',sep='\n',file=sub)
         clock+=frames/48000
 with open("court.srt","rb+") as f:
     f.seek(-1,2)
     f.truncate()
 print(clock)
 json.dump(timeline,open("timeline.json","w"),indent=2)
-sp.run(['../.bin/ffmpeg','-loglevel','error','-y','-f','concat','-safe','0','-i','audio/list','-i','audio/full.wav','-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','160k','-movflags','+faststart','AI-Court.mp4'],check=True)
+sp.run(['../.bin/ffmpeg','-loglevel','error','-y','-itsoffset','-0.021333','-f','concat','-safe','0','-i','audio/list','-i','audio/full.wav','-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','160k','-movflags','+faststart','AI-Court.mp4'],check=True)

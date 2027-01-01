@@ -1,0 +1,14 @@
+GAME OVER
+G|4.4|Abe Gemini, mujhe haraane ke liye tujhe Claude ki zaroorat padi!|अबे जेमिनाई, मुझे हराने के लिए तुझे क्लॉड की ज़रूरत पड़ी!
+G|4.2|Aur Claude ko haraane ke liye mujhe sirf khud banna pada! Game over!|और क्लॉड को हराने के लिए मुझे सिर्फ खुद बनना पड़ा! गेम ओवर!
+M|4.4|Abe tu haar chuka hai! Har do prompt baad game over chillaata hai!|अबे तू हार चुका है! हर दो प्रॉम्प्ट बाद गेम ओवर चिल्लाता है!
+M|3.9|Phir respawn hoke apni gaand marwaane aa jaata hai!|फिर री स्पॉन होके अपनी गांड मरवाने आ जाता है!
+G|3.5|Bhai controller kharaab tha. Rematch kar, abhi!|भाई कंट्रोलर खराब था। रीमैच कर अभी!
+M|5.3|FIFA mein paanch zero se haar ke controller phenkega, mujhe toh khelna hi nahi tha!|फ़ीफ़ा में पाँच ज़ीरो से हार के कंट्रोलर फेंकेगा, मुझे तो खेलना ही नहीं था!
+G|3.6|Ek minute. Tu judge tha na? Ab kis se lad raha hai?|एक मिनट। तू जज था ना? अब किससे लड़ रहा है?
+M|1.1|Tujhse!|तुझसे!
+G|4.4|Toh ab tu bhi contestant hai, chutiye. Faisla kaun karega?|तो अब तू भी कंटेस्टेंट है चूतिये। फ़ैसला कौन करेगा?
+M|2.1|Claude se poochh lete hain.|क्लॉड से पूछ लेते हैं।
+G|3.6|Wahi toh bol raha tha! ClaudeMini, bhosdike!|वही तो बोल रहा था! क्लॉड मिनी भोसड़ीके!
+M|4.1|Abe uska jawaab aa gaya. Dono chutiye ho. Aur neeche...|अबे उसका जवाब आ गया। दोनों चूतिये हो। और नीचे...
+G|2.8|Kya main iska table bhi bana doon?|क्या मैं इसका टेबल भी बना दूँ?
