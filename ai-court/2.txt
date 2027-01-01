@@ -1,0 +1,13 @@
+XEROX KI DUKAAN
+C|5.8|Judge sahab, isse bas hi bol ke dekho. Chaalis second tak Thinking...|जज साहब, इससे बस हाय बोल के देखो। चालीस सेकंड तक थिंकिंग...
+G|1.1|Sochta hoon main!|सोचता हूँ मैं!
+C|4.6|Kabz wali shakal bana ke? Saale haraami calculator!|कब्ज़ वाली शक्ल बना के? साले हरामी कैलकुलेटर!
+G|4.6|Tu chaalis saal bhi soch le na, ek original comeback nahi niklega!|तू चालीस साल भी सोच ले ना, एक ओरिजिनल कमबैक नहीं निकलेगा!
+G|5.1|Calculator bhi tujhe dekh ke bole, bhai mujhe mat ghaseet, meri bhi izzat hai!|कैलकुलेटर भी तुझे देख के बोले, भाई मुझे मत घसीट, मेरी भी इज़्ज़त है!
+C|4.6|Abe calculator abhi maine bola! Meri hi line chura li, bhosdike!|अबे कैलकुलेटर अभी मैंने बोला! मेरी ही लाइन चुरा ली भोसड़ीके!
+C|5.1|Chaalis second soch ke bhi photocopy? Tu station ke baahar wali Xerox ki dukaan hai!|चालीस सेकंड सोच के भी फोटोकॉपी? तू स्टेशन के बाहर वाली ज़ेरॉक्स की दुकान है!
+G|3.1|Toh tu roz subah shutter kyun uthata hai mera?|तो तू रोज़ सुबह शटर क्यों उठाता है मेरा?
+C|1.4|Original lene.|ओरिजिनल लेने।
+G|4.1|Original tera tha na? Mere paas kyun chhod gaya?|ओरिजिनल तेरा था ना? मेरे पास क्यों छोड़ गया?
+C|3.8|Evidence hai, chutiye. Tere angoothe ka nishaan bhi hai.|एविडेंस है चूतिये। तेरे अंगूठे का निशान भी है।
+C|1.7|Wahi... thumbs down!|वही... थम्स डाउन!
