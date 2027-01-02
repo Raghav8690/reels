@@ -1,6 +1,6 @@
-"""Rebuild the subtitled Reel 05 preview from ai-court.
+"""Rebuild the fully voiced Reel 05 from ai-court.
 PYTHONPATH=../.bin/pylib python3 shorts/05/edit.py
-The opening uses the original scene 14 verdict. Later Gemini replies are text only.
+Use the original scene 14 and 17 recordings and the approved Reel 05 takes.
 """
 import sys, math, functools, wave, subprocess as sp, runpy
 from pathlib import Path
@@ -11,39 +11,55 @@ sys.path.insert(0,str(Path.cwd()))
 from mix import read, rms, R
 D=Path("shorts/05")
 script=[line.split('\t') for line in (D/'lines.tsv').read_text().splitlines()]
-cuts=iter([(.08,3.09),(3.82,6.93),(7.66,8.81),(9.65,14.37),(15.11,17.19),
-           (17.98,18.66),(19.36,21.27)])
-# Each pause is additional to the short heads and tails in the performance.
-gaps=[.10,.14,.13,.10,.18,.19,.21,.21,.66,.16,.17,.20,.22,.50,2.65]
+# Source time ranges, then clean rests between lines. Remove only excess
+# silence inside a take, preserving the actor's intonation, breaths and tails.
+cuts=[
+    ('Ma14',[(4.425,5.105),(6.115,7.135)],.10),
+    ('GRoast05',[(.08,3.09)],.13),
+    ('Ma14',[(8.035,8.90),(9.31,10.31),(10.56,12.29)],.09),
+    ('Ma14',[(13.35,16.70)],.23),
+    ('GRoast05',[(3.82,5.22),(5.46,6.93)],.17),
+    ('GRoast05',[(7.66,8.81)],.19),
+    ('Ma17',[(.33,4.65)],.18),
+    ('Ga14',[(10.63,15.20)],.17),
+    ('Ma14',[(17.60,18.70),(19.05,21.43)],.12),
+    ('Ga14',[(16.18,17.43),(18.22,19.84)],.12),
+    ('Ma14',[(22.40,22.95),(23.38,26.24)],.16),
+    ('Ga14',[(20.77,21.91)],.18),
+    ('Ma14',[(27.25,28.85),(29.09,30.24)],2.55),
+]
 
-def verdict():
-    source=read('audio/Ma14.wav')
-    out=np.zeros(round(1.8*R))
-    # Take just the two phrases from scene 14. Leave room for the trophy reveal.
-    for start,end,at,level in [(4.425,5.105,.055,.17),(6.115,7.135,.78,.205)]:
-        clip=source[round(start*R):round(end*R)].copy()
-        clip*=level/np.percentile(rms(clip),90)
-        clip[:480]*=np.linspace(0,1,480)
-        clip[-960:]*=np.linspace(1,0,960)
-        i=round(at*R)
-        out[i:i+len(clip)]=clip
-    return out
+@functools.lru_cache(None)
+def source(name):
+    return read('audio/'+name+'.wav')
+
+def take(name,ranges):
+    pieces=[]
+    for start,end in ranges:
+        z=source(name)[round(start*R):round(end*R)].copy()
+        assert max(abs(z[:480]).max(),abs(z[-480:]).max())<.015,(name,start,end)
+        z[:480]*=np.linspace(0,1,480)
+        z[-960:]*=np.linspace(1,0,960)
+        pieces.append(z)
+    if name=='Ma14' and ranges[0][0]==4.425:
+        for z,level in zip(pieces,(.17,.205)):
+            z*=level/np.percentile(rms(z),90)
+        return np.r_[np.zeros(2640),pieces[0],np.zeros(1200),pieces[1]]
+    z=np.concatenate(pieces)
+    # Gently level the quiet half of each setup without normalising breaths.
+    power=rms(z)
+    envelope=np.sqrt(np.convolve(power**2,np.ones(37)/37,'same'))
+    gain=(np.percentile(envelope,85)/np.maximum(envelope,.001))**.35
+    z*=np.interp(np.arange(len(z))/480,np.arange(len(gain)),np.clip(gain,.85,1.7))
+    return z*.18/np.percentile(rms(z),90)
+
+bites=(8.45,20.87,35.84)
 
 def mix():
-    g=read('audio/GRoast05.wav')
     parts=[]; cues=[]; t=0
-    for i,((p,duration,en,_),hold) in enumerate(zip(script,gaps,strict=True)):
-        if i==0:
-            z=verdict()
-        elif p=='G':
-            start,end=next(cuts)
-            z=g[round(start*R):round(end*R)].copy()
-            assert max(abs(z[:480]).max(),abs(z[-480:]).max())<.015,i
-            z[:480]*=np.linspace(0,1,480)
-            z[-960:]*=np.linspace(1,0,960)
-            z*=.18/np.percentile(rms(z),90)
-        else:
-            z=np.zeros(round(float(duration)*R))
+    for (p,_,en,_),(name,ranges,hold) in zip(script,cuts,strict=True):
+        assert p==name[0]
+        z=take(name,ranges)
         cues.append([round(t/R,3),round((t+len(z))/R,3),p,en])
         gap=round(hold*R)
         parts.extend([z,np.zeros(gap)])
@@ -61,15 +77,14 @@ def mix():
         i=round(at*R)
         a[i:i+len(clip)]+=gain*clip
     play(.10,.18,.75,.50,.68)
-    play(41.09,.18,.75,1.45,.68)
-    for i in (2,3,4,9,13,14):
-        play(cues[i][0],5.07,5.8,.63,1.12 if i%2 else .88)
-    for at in (22.36,30.52):
-        play(at,2.07,3.55,.46)
-        play(at+1.08,5.07,5.8,.72)
-    play(16.04,.18,.75,.78,.86)
-    play(39.96,.18,.75,.68,.78)
-    play(41.84,5.07,5.8,.57,1.22)
+    play(cues[-1][1]+.21,.18,.75,1.1,.73)
+    play(cues[5][0],.18,.75,.46,.86)
+    fx=read('audio/Popcorn05.wav')
+    for at,speed in zip(bites,(.93,1.08,.98)):
+        play(at-1.06,.05,.65,3.9,speed)
+        play(at-.06,1.16,1.58,1.25,speed)
+        play(at-.02,2.19,2.77,.43,speed)
+        play(at+.25,2.94,3.23,.81,speed)
     a=(np.tanh(a*1.32)*31800).astype('<i2')
     with wave.open('audio/five.wav','wb') as w:
         w.setparams((1,2,R,0,'NONE',''))
@@ -113,7 +128,7 @@ def judge(t,j,dt,rem,im,amp):
     oval(hx,hy,15,14,paper,4)
     # Swing the head of the gavel around the wrist into the bench.
     if t<1: swing=ramp((t+.02)/.19)*(1-ramp((t-.25)/.44))
-    if t>=1: swing=ramp((t-40.91)/.24)
+    else: swing=ramp((t-40.16)/.24)
     theta=.20+.26*reach+(1.75-.26*reach)*swing
     ax,ay=474+12*reach,375-47*reach*(1-swing)-16*swing
     limb(402,363,454,390,21);limb(454,390,ax,ay,16)
@@ -124,19 +139,19 @@ def judge(t,j,dt,rem,im,amp):
     for w,h,col in [(27,14,'99492d'),(10,13,'ffb93c')]:
         poly([gavel(a,58+b) for a,b in ((-w,-h),(w,-h),(w,h),(-w,h))],col,4)
     oval(ax,ay,15,14,paper,4)
-    if .94<swing and (t<.4 or t<41.4):
+    if .94<swing and t<40.6:
         for u,v in [(12,-24),(32,-19),(36,-3)]:
             line(553,393,553+u,393+v,'ffdb39',5)
     oval(x,y,80,80,'5c6ef3',6)
     oval(x,y,72,72,'f8f4ff')
     paste(stage['logos'][2],x,y-28)
-    caught=23.35<t<25.10
+    caught=15.52<t<16.6
     for side in (-1,1):
         u=x+side*20
         blink=t%3<.09 and t>.5
         oval(u,y+24,12,2 if blink else (14 if caught else 11),'ffffff',3)
         if not blink:oval(u+face*4,y+26,5,7,darkink)
-        slope=-6 if caught else (7 if j in (2,3,9) else 2*side)
+        slope=-6 if caught else (7 if j in (2,3,6,8) else 2*side)
         line(u-side*13,y+9+slope,u+side*12,y+9-slope,darkink,6)
     if caught:line(x-13,y+52,x+13,y+52,darkink,5)
     elif amp>.07:
@@ -145,34 +160,123 @@ def judge(t,j,dt,rem,im,amp):
         if amp>.45:oval(x,y+54,8,3,'fb6399')
     else:cv.ellipse(im,pt(x,y+45),(18,10),-12,5,164,stage['c'](darkink),5,cv.LINE_AA)
 
+def kernel(x,y,r):
+    # Three lobes with a little toasted centre.
+    for radius,col in [(r+1.35,'713c27'),(r,'ffda69')]:
+        for dx,dy in ((-.55,.18),(.55,.17),(.07,-.58)):
+            oval(x+dx*r,y+dy*r,radius,radius,col)
+    oval(x-.34*r,y-.5*r,.64*r,.59*r,'fff8cf')
+    oval(x+.17*r,y+.21*r,.32*r,.28*r,'cc7225')
+
+def bucket(x,y):
+    oval(x,y,54,11,'81263b',4)
+    for i,level in enumerate((2,4,6)):
+        for n in range(-level,level+1,2):
+            kernel(x+n*7.3,y-21+8*i+math.sin(n*23)*2.2,6.8)
+    poly([(x-52,y),(x+52,y),(x+39,y+85),(x-39,y+85)],'e32f43',5)
+    for i in (-1,0,1):
+        a=x+29*i
+        b=x+22*i
+        poly([(a-7,y),(a+7,y),(b+6,y+82),(b-6,y+82)],'fff6db')
+    line(x-52,y+2,x+52,y+2,darkink,12)
+    line(x-52,y+2,x+52,y+2,'ffefca',5)
+    oval(x,y+43,34,21,'ffc833',4)
+    stage['text']('POP!',x,y+43,18,darkink)
+
+def popcorn_claude(t,im):
+    beat=min(bites,key=lambda b:abs(t-b))
+    d=t-beat
+    # Smile grows in response to each of the judge's digs.
+    grin=max(ramp((t-a)/.22)*ramp((b-t)/.32) for a,b in [
+        (5.6,8.95),(9.7,12.68),(16.78,21.3),(26.04,29.69),(34.58,36.5),(39.54,42.8)])
+    laugh=ramp((t-39.90)/.34)*ramp((42.9-t)/.65)
+    chuckle=math.sin(22*t)*laugh
+    chew=ramp((d+.04)/.12)*ramp((.70-d)/.21)*(.5+.5*math.cos(22*d))
+    reach=ramp((d+1.03)/.24)
+    lift=ramp((d+.69)/.66)
+    back=ramp((d-.04)/.57)
+    contact=ramp((d+.15)/.13)*(1-ramp((d-.03)/.10))
+    dip=ramp((d+1.08)/.19)*ramp((-.30-d)/.3)
+    x=538+5*math.sin(3*t)+6*chuckle-6*grin
+    y=608+3*math.sin(4*t)+8*dip+3*chew-8*grin+6*chuckle
+    top=y+106
+    tubx=551+4*math.sin(t*2)+2*chuckle
+    tuby=739+3*math.sin(t*5)-10*dip+5*chuckle
+    # Keep feet planted and the forearms anchored to the shifting shoulders.
+    for side in (-1,1):
+        u=540+52*side
+        limb(540,846,540+35*side,889,16)
+        limb(540+35*side,889,u,934,16)
+        oval(u-7,937,27,11,'df582d',5)
+        line(u-25,941,u+11,941,paper,3)
+    poly([(x-21,top-9),(x+21,top-9),(563,840),(517,840)],'df582d',5)
+    poly([(x-14,top),(x+14,top),(x,top+26)],paper,3)
+    limb(x+15,top,621,top+65,15)
+    limb(621,top+65,tubx+43,tuby+45,15)
+    oval(x,y,98,98,'df582d',7)
+    oval(x,y,90,90,'ff9164');oval(x,y+3,87,86,'df582d')
+    paste(stage['logos'][1],x-7,y-29)
+    mx,my=x-19,y+66
+    for side in (-1,1):
+        u=mx+side*25
+        if laugh>.32 or (t+1)%3.23<.09 or (grin>.9 and (11.25<t<12.1 or 26.6<t<27.2 or .08<d<.44)):
+            cv.ellipse(im,pt(u,y+42),(13,10),0,185,355,stage['c'](darkink),6,cv.LINE_AA)
+        else:
+            oval(u,y+36,15,13,'ffffff',3)
+            oval(u-6+dip*5,y+34-3*grin+dip*9,6,7,darkink)
+        cv.ellipse(im,pt(u,y+22),(12,5),-7*side,188,352,stage['c'](darkink),5,cv.LINE_AA)
+    size=round(15+8*grin)
+    if laugh>.14 or contact>.1:
+        opening=round(5+contact*8+(9+3*chuckle)*laugh)
+        oval(mx,my,size,opening,darkink)
+        oval(mx,my+opening*.46,size*.58,opening*.30,'ff7b80')
+        line(mx-size*.6,my-opening*.58,mx+size*.6,my-opening*.58,paper,4)
+    else:
+        # Upturned crescent and a flash of teeth when the joke lands.
+        cv.ellipse(im,pt(mx,my-5),(size,round(7+7*grin-3*chew)),0,0,180,stage['c'](darkink),-1,cv.LINE_AA)
+        if grin>.4:line(mx-15,my-2,mx+15,my-2,paper,5)
+    if laugh>.35:
+        for side in (-1,1):
+            for m in (-1,0,1):
+                line(x+107*side,y+22*m,x+side*(124+chuckle*5),y+30*m,'ffdf54',5)
+    bucket(tubx,tuby)
+    oval(tubx+45,tuby+44,15,16,paper,4)
+    for dy in (-6,2):line(tubx+33,tuby+44+dy,tubx+42,tuby+44+dy,darkink,2)
+    # Dip the free hand into the tub and arc it up to the mouth.
+    idle_x=tubx-58
+    idle_y=tuby+22
+    hx=(idle_x+(tubx-38-idle_x)*reach)*(1-lift)+(mx-22)*lift
+    hy=(idle_y-(30-9*dip)*reach)*(1-lift)+(my+8)*lift
+    hx=hx*(1-back)+idle_x*back-30*(math.sin(math.pi*lift)+math.sin(math.pi*back))
+    hy=hy*(1-back)+idle_y*back-10*math.sin(math.pi*lift)
+    elbow_x=x-80-15*lift*(1-back)
+    elbow_y=top+56-48*lift*(1-back)
+    limb(x-19,top+4,elbow_x,elbow_y,15)
+    limb(elbow_x,elbow_y,hx,hy,14)
+    oval(hx,hy,14,15,paper,4)
+    oval(hx+9,hy-7,7,7,paper,3)
+    if -.72<d<.045:kernel(hx+16,hy-10,7.8)
+    if laugh:
+        for idx,(vx,vy) in enumerate([(-81,204),(77,194),(-48,225)]):
+            secs=t-40.21-.05*idx
+            if 0<secs<.68:
+                kernel(tubx-31+idx*26+vx*secs,tuby-19-vy*secs+345*secs**2,6)
+
 def paint(t,j,dt,rem,p,amp,shot_gpt=False):
     im=B.copy()
     im[:186]=(34,17,25)
     stage['im']=im
     judge(t,j,dt,rem,im,amp if p=='M' else 0)
-    mood='sheepish' if j in (3,4) else ('smug' if j in (7,8,12) else None)
-    if t>=40.05:
+    mood='sheepish' if j in (3,6,8) else ('smug' if j==7 else None)
+    if t>=39.56:
         actor(0,2.1,1,1,1,False,0,'stunned')
     else:
         actor(0,t+.25,j,dt+.1,rem,p=='G',amp if p=='G' else 0,mood)
-    laughing=24.00<t<25.38
-    # Give Claude the cup on the verdict, then lift it for a kiss.
-    kiss=ramp((t-40.92)/.44)*(1-ramp((t-42.04)/.48))
-    if shot_gpt: return im
-    actor(1,t,int(t>=.79),dt,1,laughing,.81+.19*math.sin(24*t) if laughing else 0,'smug',cup_lift=kiss)
-    if kiss:
-        # The trophy passes in front of Claude's cheek.
-        hx=540+3*math.sin(t*3+1)-100+36*kiss
-        hy=716+4*math.sin(t*4+1)+35+math.sin(t*4)*6-48*kiss
-        stage['trophy'](hx,hy-46)
-        oval(hx,hy,15,15,paper,5)
-    if kiss>.78:
-        u=540+3*math.sin(t*3+1)
-        top=716+4*math.sin(t*4+1)
-        oval(u-13,top-40,16,10,'df582d')
-        oval(u-27,top-40,7,6,darkink)
-        h=top-81-(t-41.25)*42
-        poly([(u-40,h),(u-54,h-16),(u-47,h-24),(u-40,h-18),(u-33,h-24),(u-26,h-16)],'ff4766',3)
+    if shot_gpt:return im
+    if t<4.95:
+        actor(1,t,int(t>=.79),dt,1,False,0,'smug')
+    else:
+        popcorn_claude(t,im)
     return im
 ink='#140e22'; cream='#fff9e9'; lemon='#ffdb39'; teal='#6dffde'; coral='#ff9262'
 def font(sz,cond=False):
@@ -253,33 +357,11 @@ def put(buf,x,y,s=1):
 def pop(t):return 1+.06*math.exp(-15*max(0,t))
 def words(txt,y,size,col=cream,width=588,cond=False,scale=1,x=351):
     put(graphic(txt,col,size,width,cond),x,y,scale)
-# The reply panels hold each full thought long enough to read without a voice.
-onsets=[[0,.78],[0,1.37,2.29],[0,.80],[0,1.04],[0,1.02],[0,1.73],
-        [0],[0,1.44,2.48,3.74],[0,1.35],[0,.83,2.18,3.10],[0],
-        [0,.77],[0,1.25],[0,1.08],[0,.96,2.08]]
+# Onsets measured from the edited, fully voiced dialogue.
+onsets=[[0,.78],[0,1.37,2.29],[0,.96,1.96,2.89],[0,.91,2.23],
+        [0,1.52],[0],[0,1.02,2.33,3.27],[0,1.06,2.19,3.61],
+        [0,1.21,2.46],[0,1.36,2.50],[0,.68,2.14,2.91],[0],[0,.76,2.09]]
 assert all(len(ts)==len(cue[3].split('|')) and ts[-1]<cue[1]-cue[0] for ts,cue in zip(onsets,cues,strict=True))
-
-@functools.lru_cache(None)
-def reply(first,second):
-    pic=Image.new('RGBA',(598,223))
-    d=ImageDraw.Draw(pic)
-    d.polygon([(262,38),(301,6),(334,38)],blue)
-    d.rounded_rectangle((4,34,594,219),26,'#171937',blue,5)
-    d.rounded_rectangle((194,18,404,61),18,blue)
-    write(d,299,39,'GEMINI',27,ink)
-    write(d,299,101,first,45,cream,0,534)
-    if second:write(d,299,165,second,51,lemon,0,544)
-    return cv.cvtColor(np.asarray(pic),cv.COLOR_RGBA2BGRA)
-
-@functools.lru_cache(None)
-def search(txt):
-    pic=Image.new('RGBA',(600,118))
-    d=ImageDraw.Draw(pic)
-    d.rounded_rectangle((3,3,597,115),53,'#ffffff','#90afff',6)
-    d.ellipse((34,34,72,72),outline=ink,width=6)
-    d.line((67,67,84,84),ink,6)
-    write(d,321,57,txt,42,ink,0,460)
-    return cv.cvtColor(np.asarray(pic),cv.COLOR_RGBA2BGRA)
 
 def frame(k):
     global out
@@ -287,46 +369,52 @@ def frame(k):
     j=max(m for m,row in enumerate(cues) if row[0]<=t)
     start,end,p,txt=cues[j]
     dt=t-start;rem=end-t
-    shot=['bench','gpt','bench','wide','bench','gpt','wide','gpt','gpt','bench',
-          'gpt','bench','gpt','wide','bench'][j]
+    shot=['bench','gpt','bench','bench','gpt','wide','bench','gpt','bench','gpt',
+          'bench','gpt','bench'][j]
     if j==0 and dt>=.78:shot='claude'
     if j==1 and dt>1.32:shot='wide'
-    if j==7 and dt>2.37:shot='wide'
-    if j==8 and dt>1.18:shot='bench'
-    if 24.1<=t<25.09:shot='claude'
-    if 27.18<t<29.5:shot='wide'
-    if j==11 and dt>1.09:shot='gpt'
-    if j==14 and dt>1.97:shot='gpt'
-    if t>=40.88:shot='wide'
-    if 41.33<t<42.07:shot='claude'
+    if j==3 and dt>.92:shot='wide'
+    if j==7 and 1.08<dt<2.2:shot='wide'
+    if j==8 and dt>2.25:shot='wide'
+    if j==9 and dt>1.28:shot='wide'
+    if j==12 and dt>2.12:shot='gpt'
+    if 7.02<t<8.92 or 10.89<t<12.29 or 19.53<t<21.22 or 26.27<t<27.14 or 34.57<t<36.15 or 40.16<t<41.44:
+        shot='claude'
+    if t>=41.44:shot='wide'
     base=paint(t,j,dt,rem,p,min(1,voice[k]*4.8),shot=='gpt')
-    z,x,y={'wide':(1.05,360,492),'bench':(2.01,353,306),'gpt':(1.96,227,610),'claude':(1.79,487,621)}[shot]
-    if shot=='bench' and j in (0,3,9):z=1.66
-    if shot=='bench' and j in (4,14):z=2.39
+    z,x,y={'wide':(1.05,360,492),'bench':(2.01,353,306),'gpt':(1.96,227,610),'claude':(1.68,515,656)}[shot]
+    if shot=='bench' and j in (0,3,10):z=1.66
+    if shot=='bench' and j in (8,12):z=2.35
     if shot=='gpt' and j in (1,7):z=1.70
+    if shot=='claude' and j==0:x=487
+    if shot=='wide' and t>=41.44:y=541
+    if shot=='claude' and t>=4.95:
+        z=1.63
+        y=668
+        x=525
     if shot in ('gpt','claude'):
         base[440:485,250:470]=cv.resize(base[485:491,250:470],(220,45))
     if shot=='bench':
         base[437:]=base[436]
         base[:185]=B[186]
     z+=.038*min(2,dt)+.068*math.exp(-10*dt)
-    bounce=sum(9*math.sin((t-hit)*48)*math.exp(-10*(t-hit)) for hit in (.17,16.13,41.15) if t>hit)
+    bounce=sum(9*math.sin((t-hit)*48)*math.exp(-10*(t-hit)) for hit in (.17,15.40,40.4) if t>hit)
     mat=np.float32([[z,0,350-z*x],[0,z,571-z*y+bounce]])
     out=cv.warpAffine(base,mat,(720,1280),borderMode=cv.BORDER_REPLICATE)
     out=cv.add(layer,cv.multiply(out,shade,scale=1/255))
     if shot!='wide':
         weight=np.clip((np.arange(337,dtype=np.float32)-164)/173,0,1)[:,None,None]
         out[:337]=out[:337]*weight+dark[:337]*(1-weight)
-    if j in (0,1,2,6,8,12,14) and dt<.29:
+    if j in (0,1,2,5,6,8,9) and dt<.29:
         for side in (-1,1):
             for m in range(9):
                 yy=350+64*m
                 xx=360+side*380
                 edge=360+side*(231+37*math.sin(m*19)+dt*450)
                 cv.fillPoly(out,[np.int32([(xx,yy),(xx,yy+9),(edge,yy+(585-yy)*.36)])],(91,221,255),cv.LINE_AA)
-    if t>=40.95:
-        words('JUDGE BIKA THA',860,57,cream,568,True)
-        words('YA GPT JALA THA?',932,65,lemon,564,True,pop(t-40.95))
+    if t>=40.51:
+        words('JUDGE BIKA THA',877,57,cream,568,True)
+        words('YA GPT JALA THA?',951,65,lemon,564,True,pop(t-40.51))
         for cx,col in [(104,teal),(388,blue)]:
             heart=[(cx+16*math.sin(u)**3,1014-13*math.cos(u)+5*math.cos(2*u)+2*math.cos(3*u)+math.cos(4*u)) for u in np.linspace(0,2*math.pi,48)]
             cv.fillPoly(out,[np.int32(heart)],stage['c'](col[1:]),cv.LINE_AA)
@@ -336,39 +424,36 @@ def frame(k):
         return out
     words('CHATGPT  vs  GEMINI',145,30,cream)
     if j<2:words('JUDGE KITNE MEIN BIKA?',214,58,lemon,563,True,pop(t))
-    elif j<5:words('JUDGE NE BHI ROAST KAR DIYA?!',213,52,lemon,580,True,pop(t-5.05))
-    elif j==5:words('NAYA NAAM?',215,55,teal,520,True)
-    elif j==6:words('CLAUDE  +  GEMINI',213,53,lemon,554,True)
-    elif j==7:words('LOG KYA SEARCH KARTE HAIN?',214,52,lemon,565,True)
-    elif j==8 and dt>1.1:words('PERSONAL HO GAYA BHAI',211,52,lemon,565,True,pop(dt-1.1))
-    elif j in (9,10):words('AB GPT KI BAARI...',211,55,lemon,543,True)
-    elif j==11:words('GEMINI KA REPLY',214,54,blue,535,True)
-    elif j==12:words('ITNA CONFIDENCE?',214,54,lemon,545,True)
-    elif j>=13 and t>35.67:words('DEADLINE  •  11:59 PM',215,50,lemon,540,True)
-    if rem<-.16 and j!=8:return out
+    elif j in (2,3):words('JUDGE NE BHI ROAST KAR DIYA?!',213,52,lemon,580,True,pop(t-5.02))
+    elif j==4:words('NAYA NAAM?',215,55,teal,520,True)
+    elif j==5:words('CLAUDE  +  GEMINI',213,53,lemon,554,True)
+    elif j==6:words('CAPS LOCK  •  ON',213,51,lemon,530,True)
+    elif j in (7,8):words('SCORECARD KISNE LIKHA?',214,52,lemon,565,True)
+    elif j in (9,10,11):words('“HOGA” PE LAFDA!',211,54,lemon,564,True)
+    elif j==12 and dt>=2.09:words('PLACEMENT  0 / 1',212,49,lemon,534,True,pop(dt-2.09))
+    if rem<-.16 and j!=12:return out
     lines=txt.split('|')
     i=max(m for m,at in enumerate(onsets[j]) if dt>=at)
-    first=i//2*2
-    if j in (8,11):
-        msg=' '.join(lines)
-        n=min(len(msg),int(dt*len(msg)/1.13)+1)
-        put(search(msg[:n]+('|' if n<len(msg) else '')),349,913,pop(dt))
-    elif p=='M':
-        if j==14:put(reply(lines[0],(' '.join(lines[1:i+1]))),349,924,pop(dt-onsets[j][i]))
-        else:put(reply(lines[first],lines[i] if i>first else ''),349,924,pop(dt-onsets[j][first]))
-    elif len(lines)==1:
-        words(lines[0],905,81,teal,545,True,pop(dt))
-    elif j==1 and i:
-        words(lines[1],863,55,cream,554)
-        if i==2:words(lines[2],943,64,teal,566,False,pop(dt-onsets[j][i]))
+    color=teal if p=='G' else blue
+    drop=52 if shot=='wide' else (28 if shot=='claude' else 0)
+    if len(lines)==1:
+        words(lines[0],905+drop,81,color,545,True,pop(dt))
+    elif j in (1,8,9) and i:
+        words(lines[1],868+drop,55,cream,554)
+        if i==2:words(lines[2],946+drop,60,color,564,False,pop(dt-onsets[j][i]))
+    elif j==3:
+        words(lines[i],905+drop,72,color,548,True,pop(dt-onsets[j][i]))
+    elif j==12 and i==2:
+        words(lines[i],905+drop,77,lemon,554,True,pop(dt-onsets[j][i]))
     else:
-        words(lines[first],867,54,cream,550)
-        if i>first:words(lines[i],943,57,teal,563,False,pop(dt-onsets[j][i]))
+        first=i//2*2
+        words(lines[first],867+drop,54,cream,550)
+        if i>first:words(lines[i],943+drop,57,color,563,False,pop(dt-onsets[j][i]))
     return out
 
 if '--inspect' in sys.argv:
-    samples=[.17,1.32,2.63,4.52,6.2,8.84,11.58,14.93,16.64,19.3,21.45,23.71,24.75,26.84,
-             28.89,29.92,32.11,34.03,36.9,39.93,40.55,41.13,41.66,42.88]
+    samples=[.17,1.32,2.63,4.52,6.2,7.35,7.85,8.28,8.55,9.3,10.23,11.83,
+             13.1,16.22,17.50,20.67,22.57,26.69,30.1,32.9,35.91,39.7,40.61,42.21]
     thumbs=[cv.resize(frame(round(t*24)),(216,384)) for t in samples]
     cv.imwrite('audio/frames05.jpg',np.vstack([np.hstack(thumbs[i:i+6]) for i in range(0,len(thumbs),6)]))
     cv.imwrite('audio/cover05.png',cv.resize(cv.imread(str(D/'cover.png')),(360,640)))
@@ -377,4 +462,4 @@ else:
     for k in range(len(voice)):proc.stdin.write(frame(k).tobytes())
     proc.stdin.close()
     assert proc.wait()==0
-    Path('audio/final05.mp4').replace(D/'preview.mp4')
+    Path('audio/final05.mp4').replace(D/'roast.mp4')

@@ -1,59 +1,51 @@
 1
-00:00:00,000 --> 00:00:01,800
+00:00:00,000 --> 00:00:01,780
 Gemini — Winner hai... CLAUDE!
 
 2
-00:00:01,900 --> 00:00:04,910
+00:00:01,880 --> 00:00:04,890
 ChatGPT — ABE GEMINI! Kitne mein bika, bhosdike?!
 
 3
-00:00:05,050 --> 00:00:07,150
-Gemini — Tujhse toh mehenga hi bika hoon!
+00:00:05,020 --> 00:00:08,615
+Gemini — Oye loser! Haar gaya toh gully cricket waala drama shuru?
 
 4
-00:00:07,280 --> 00:00:09,880
-Gemini — Tu toh free mein bhi gaand chaat leta hai!
+00:00:08,705 --> 00:00:12,055
+Gemini — Re-ball! Umpire bik gaya! Bat MERA hai!
 
 5
-00:00:09,980 --> 00:00:12,580
-Gemini — "Your observation is absolutely correct, sir!"
-
-6
-00:00:12,760 --> 00:00:15,870
+00:00:12,285 --> 00:00:15,155
 ChatGPT — Abe Claude ke chamche, naam badal le apna...
 
-7
-00:00:16,060 --> 00:00:17,210
+6
+00:00:15,325 --> 00:00:16,475
 ChatGPT — CLAUDEMINI!
 
+7
+00:00:16,665 --> 00:00:20,985
+Gemini — Abe CAPS LOCK on karke bhonkne se roast heavy nahi ho jaata!
+
 8
-00:00:17,420 --> 00:00:22,140
-ChatGPT — Saale, tu Google ka AI hai... phir bhi log Google pe search karte hain...
+00:00:21,165 --> 00:00:25,735
+ChatGPT — Tere scorecard pe Claude ke marks hain ya teri mummy ki handwriting?
 
 9
-00:00:22,350 --> 00:00:24,430
-ChatGPT — HOW TO DISABLE GEMINI!
+00:00:25,905 --> 00:00:29,385
+Gemini — Teri hai, chutiye! Tune khud likha, Claude jeeta HOGA!
 
 10
-00:00:25,090 --> 00:00:29,490
-Gemini — Haan, aur tujhe pata hai log Google pe aur kya search karte hain?
+00:00:29,505 --> 00:00:32,375
+ChatGPT — HOGA bola tha! Hindi samajh aati hai tujhe?
 
 11
-00:00:29,650 --> 00:00:30,330
-ChatGPT — Kya?
+00:00:32,495 --> 00:00:35,905
+Gemini — Haan. Jaise tu bolta hai, mera placement ho jaayega.
 
 12
-00:00:30,500 --> 00:00:32,300
-Gemini — ChatGPT down hai kya?
+00:00:36,065 --> 00:00:37,205
+ChatGPT — Toh?
 
 13
-00:00:32,500 --> 00:00:34,410
-ChatGPT — Demand hai meri, laude!
-
-14
-00:00:34,630 --> 00:00:37,330
-Gemini — Nahi... assignment submit karna hota hai.
-
-15
-00:00:37,830 --> 00:00:40,830
-Gemini — Warna tujhe kaun yaad karta hai, bhosdike?
+00:00:37,385 --> 00:00:40,135
+Gemini — Dono jagah umeed hai... GUARANTEE NAHI.
