@@ -187,7 +187,7 @@ def bench_gaze(i,t):
         if u: return u*u*(3-2*u)
     return 0.
 
-def actor(i,t,j,dt,rem,active,amp,expression=None):
+def actor(i,t,j,dt,rem,active,amp,expression=None,cup_lift=0):
     global im
     gaze=bench_gaze(i,t)
     s=1-2*i; accent=[mint,peach][i];base=['008c7a','df582d'][i]
@@ -216,7 +216,7 @@ def actor(i,t,j,dt,rem,active,amp,expression=None):
         u=a+f*43; v=top+95
         won=appeal and i==1 and d==1 and (n!=14 or j>=1)
         if won:
-            u=a-100;v=top+35+sin(t*4)*6
+            u=a-100+36*cup_lift;v=top+35+sin(t*4)*6-48*cup_lift
             e=a-44;ey=top+62
             trophy(u,v-46)
         elif d==1:
