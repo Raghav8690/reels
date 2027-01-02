@@ -10,11 +10,29 @@ def source(n):
     with wave.open(f'audio/m{n}.wav') as w:
         assert w.getframerate()==R and w.getnchannels()==1
         return np.frombuffer(w.readframes(w.getnframes()),'<i2')
+def original_lana(line):
+    # Match Claude's final two syllables in "hilaana" from scene 13.
+    word=source('13')[round(22.135*R):round(22.60*R)].copy()
+    word[-1450:]=(word[-1450:]*np.linspace(1,0,1450)).astype('<i2')
+    pcm=['-f','s16le','-ar',str(R),'-ac','1']
+    audio=sp.check_output(['../.bin/ffmpeg','-v','error',*pcm,'-i','pipe:0',
+                           '-af','atempo=0.77',*pcm,'pipe:1'],input=word.tobytes())
+    lana=np.frombuffer(audio,'<i2')
+    cut=round(.633*R)
+    fade=np.linspace(0,1,round(.020*R))
+    result=np.zeros_like(line)
+    result[:cut]=line[:cut]
+    result[cut-len(fade):cut]=line[cut-len(fade):cut]*(1-fade)+lana[:len(fade)]*fade
+    result[cut:cut+len(lana)-len(fade)]=lana[len(fade):]
+    return result
+
 pieces=[]; cues=[]; cursor=0
 for row in csv.reader((D/'pilot.tsv').read_text().splitlines(),delimiter='\t'):
     if not row or row[0].startswith('#'):continue
     n,l,r,g,p,txt=row
     z=source(n)[round(float(l)*R):round(float(r)*R)].copy()
+    if txt=='Original lana!':
+        z=original_lana(z)
     z[:240]=(z[:240]*np.linspace(0,1,240)).astype('<i2')
     z[-480:]=(z[-480:]*np.linspace(1,0,480)).astype('<i2')
     cues.append([cursor/R,(cursor+len(z))/R,p,txt])

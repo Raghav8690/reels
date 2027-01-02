@@ -19,6 +19,10 @@ Mean watch divided by duration is an approximation. It does not tell us how many
 - **Cover versus opening frame.** Reels tab accounted for 87–93.4% of views. The opening must work on autoplay with sound off. Use the cover as a separate test on surfaces where people choose a thumbnail. Keep the premise and faces inside the center crop. Avoid claiming that a thumbnail caused a plateau.
 - **Conversion.** Two follows and one comment across four snapshots. Use one easy decision in the video and give the post caption a specific person to send it to. For a series, offer a related case on the profile. Reserve save prompts for clips with a line people would actually reuse.
 
+## Script approval
+
+Show the complete proposed script in chat for each Reel, Short and YouTube video. Wait for approval of that script before making or rerendering the video. Approval applies only to that video. Present revised dialogue for review before producing an updated cut.
+
 ## Editing brief
 
 1. Aim for 30–45 seconds per Reel. In seconds 0–3, start on an accusation, question or surprising comeback. Play the strongest available take with energy or curiosity. No silent title card. Show the conflict in a short readable line.
