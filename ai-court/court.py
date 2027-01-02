@@ -187,7 +187,7 @@ def bench_gaze(i,t):
         if u: return u*u*(3-2*u)
     return 0.
 
-def actor(i,t,j,dt,rem,active,amp):
+def actor(i,t,j,dt,rem,active,amp,expression=None):
     global im
     gaze=bench_gaze(i,t)
     s=1-2*i; accent=[mint,peach][i];base=['008c7a','df582d'][i]
@@ -195,6 +195,7 @@ def actor(i,t,j,dt,rem,active,amp):
     beat=sin(t*10+i)
     turn=max(0,min(1,dt*6,rem*6+.8))
     k=turn if active else 0
+    if expression=="sheepish": k*=.12
     shock=(1 if not active else 0)*max(0,1-abs(rem-.02)*2)
     lean=s*(k*(19+beat*5)-shock*14+3*sin(t*3+i))
     hip=y-99
@@ -251,13 +252,20 @@ def actor(i,t,j,dt,rem,active,amp):
     oval(h,b,98,98,base,7);oval(h,b,90,90,accent);oval(h,b+3,87,86,base)
     paste(logos[i],h+s*7,b-29)
     face=h+s*19+gaze*7
+    if expression=="sheepish":
+        poly([(h-65,b+5),(h-73,b+21),(h-65,b+27),(h-57,b+21)],'89edff',2)
     for d in [-1,1]:
         u=face+d*25
         blink=(t+i*.83)%2.83<.1
         if blink:line(u-12,b+37,u+12,b+37,ink,5)
         else:
             oval(u,b+37,15,13+shock*4,'ffffff',3);oval(u+s*5+gaze*(3 if wide else 1),b+38-gaze*(4 if wide else 5),6,7,ink)
+        if not blink and expression in ('sheepish','stunned'):
+            oval(u,b+37,15,16,'ffffff',3)
+            oval(u+2,b+(45 if expression=='sheepish' else 35),5,6,ink)
         r=7*k+2-6*shock if active else 4*d-7*shock
+        if expression in ('sheepish','stunned'): r=-6
+        if expression=='smug' and d==1: r=-5; u+=1
         line(u-d*15,b+20+r,u+d*14,b+20-r,ink,7)
     if appeal and i==1 and (n!=14 or j>=1):
         for sign in (-1,1):
@@ -270,6 +278,7 @@ def actor(i,t,j,dt,rem,active,amp):
         oval(face,b+66,18+amp*5,5+amp*14,ink)
         if amp>.42:oval(face,b+71+amp*5,11,4,'fe6675')
         line(face-11,b+65-amp*9,face+11,b+65-amp*9,paper,4)
+    elif expression in ('sheepish','stunned'):line(face-12,b+64,face+12,b+64,ink,5)
     elif shock>.45:oval(face,b+67,8,10,ink)
     else:cv.ellipse(im,pt(face,b+61),pt(21,10),s*-10,10,161, c(ink),4,A)
     if gaze:
