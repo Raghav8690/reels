@@ -4,7 +4,7 @@ order=order+appeal
 from PIL import Image,ImageDraw,ImageFont
 from math import sin,cos,pi
 cv.setNumThreads(1)
-n=int(sys.argv[1]); wide=sys.argv[2]=='wide'
+n,wide=globals().get('scene_config') or (int(sys.argv[1]),sys.argv[2]=='wide')
 W,H=(1280,720) if wide else (720,1280)
 X=W//2
 appeal=n>=14
@@ -344,7 +344,9 @@ def frame(k):
             text(msg,X,y+9+30*(index-(len(page)-1)/2),size,paper)
     elif dt>=0 and rem>-.10:captions(en,frac,p)
     return im
-if sys.argv[3]=='test':
+if __name__!='__main__':
+    pass
+elif sys.argv[3]=='test':
     cv.imwrite('audio/'+sys.argv[2]+'.jpg',frame(int(sys.argv[4])))
 else:
     proc=sp.Popen(['../.bin/ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r','24','-i','-','-i',src+'.wav','-c:v','libx264','-threads','3','-preset','veryfast','-crf','22','-pix_fmt','yuv420p','-c:a','aac','-b:a','160k','-movflags','+faststart',sys.argv[3]],stdin=sp.PIPE)

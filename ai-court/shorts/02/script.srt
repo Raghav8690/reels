@@ -1,0 +1,63 @@
+1
+00:00:00,000 --> 00:00:02,100
+Claude — Meri hi line chura li, bhosdike!
+
+2
+00:00:02,330 --> 00:00:04,660
+ChatGPT — Kisne dekha? Gawaah bula!
+
+3
+00:00:04,880 --> 00:00:06,510
+Claude — Evidence hai, chutiye.
+
+4
+00:00:06,640 --> 00:00:08,440
+Claude — Tere angoothe ka nishaan bhi hai.
+
+5
+00:00:08,590 --> 00:00:10,370
+Claude — Wahi... THUMBS DOWN!
+
+6
+00:00:10,760 --> 00:00:13,320
+Claude — 40 second soch ke bhi photocopy?
+
+7
+00:00:13,470 --> 00:00:15,700
+Claude — Tu station ke baahar wali Xerox ki dukaan hai!
+
+8
+00:00:15,930 --> 00:00:18,600
+ChatGPT — Toh tu roz subah shutter kyun uthata hai mera?
+
+9
+00:00:18,820 --> 00:00:20,190
+Claude — Original lene!
+
+10
+00:00:20,480 --> 00:00:22,010
+ChatGPT — Original tera tha na?
+
+11
+00:00:22,240 --> 00:00:23,800
+ChatGPT — Mere paas kyun chhod gaya?
+
+12
+00:00:24,180 --> 00:00:27,890
+ChatGPT — Toh woh Xerox ki dukaan waali line kisne likhi?
+
+13
+00:00:28,260 --> 00:00:28,850
+Claude — TUNE!
+
+14
+00:00:29,190 --> 00:00:31,590
+Claude — Par tune jo reply maara woh maine likha.
+
+15
+00:00:31,890 --> 00:00:36,060
+ChatGPT — Ek second... Main apne hi joke pe itna bhadak gaya tha?
+
+16
+00:00:36,350 --> 00:00:37,930
+ChatGPT — Toh asli chor kaun hai?
