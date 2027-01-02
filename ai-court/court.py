@@ -202,7 +202,7 @@ def actor(i,t,j,dt,rem,active,amp,expression=None):
     top=hip-102+4*sin(t*4+i)-amp*8
     if not wide:top-=28
     a=x+lean; h=a+lean*.42; b=top-105
-    h-=gaze*8
+    h-=s*gaze*8
     b-=gaze*(6+2*k)
     for d in [-1,1]:
         u=x+52*d
@@ -235,7 +235,7 @@ def actor(i,t,j,dt,rem,active,amp,expression=None):
                 dx,dy=[(32,-13),(29,-17+m*13),(10,-34),(31,-22+m*13)][pose]
                 if gaze and d==1:
                     angle=math.atan2(judge-v,X-u)+(.21*(m-1) if pose in (1,3) else 0)
-                    dx+=gaze*(36*cos(angle)-dx)
+                    dx+=gaze*(f*36*cos(angle)-dx)
                     dy+=gaze*(36*sin(angle)-dy)
                 for col,width in [(ink,14),(paper,6)]:line(u,v,u+dx*f,v+dy,col,width)
         oval(u,v,15,15,paper,5)
@@ -246,12 +246,12 @@ def actor(i,t,j,dt,rem,active,amp,expression=None):
         # Draw the head separately so the neck stays anchored while the chin lifts.
         canvas=im
         cx,cy=pt(h,b)
-        tilt=gaze*((16 if wide else 27)+2.3*sin(4*t)+k*3)
+        tilt=s*gaze*((16 if wide else 27)+2.3*sin(4*t)+k*3)
         im=np.zeros((218,218,3),np.uint8)
         h=b=109
     oval(h,b,98,98,base,7);oval(h,b,90,90,accent);oval(h,b+3,87,86,base)
     paste(logos[i],h+s*7,b-29)
-    face=h+s*19+gaze*7
+    face=h+s*(19+gaze*7)
     if expression=="sheepish":
         poly([(h-65,b+5),(h-73,b+21),(h-65,b+27),(h-57,b+21)],'89edff',2)
     for d in [-1,1]:
@@ -259,7 +259,7 @@ def actor(i,t,j,dt,rem,active,amp,expression=None):
         blink=(t+i*.83)%2.83<.1
         if blink:line(u-12,b+37,u+12,b+37,ink,5)
         else:
-            oval(u,b+37,15,13+shock*4,'ffffff',3);oval(u+s*5+gaze*(3 if wide else 1),b+38-gaze*(4 if wide else 5),6,7,ink)
+            oval(u,b+37,15,13+shock*4,'ffffff',3);oval(u+s*(5+gaze*(3 if wide else 1)),b+38-gaze*(4 if wide else 5),6,7,ink)
         if not blink and expression in ('sheepish','stunned'):
             oval(u,b+37,15,16,'ffffff',3)
             oval(u+2,b+(45 if expression=='sheepish' else 35),5,6,ink)
