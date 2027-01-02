@@ -1,6 +1,6 @@
 """Rebuild the subtitled Reel 05 preview from ai-court.
 PYTHONPATH=../.bin/pylib python3 shorts/05/edit.py
-The original roast.mp4 is a different cut. Gemini's replies here are text only.
+The opening uses the original scene 14 verdict. Later Gemini replies are text only.
 """
 import sys, math, functools, wave, subprocess as sp, runpy
 from pathlib import Path
@@ -15,11 +15,27 @@ cuts=iter([(.08,3.09),(3.82,6.93),(7.66,8.81),(9.65,14.37),(15.11,17.19),
            (17.98,18.66),(19.36,21.27)])
 # Each pause is additional to the short heads and tails in the performance.
 gaps=[.10,.14,.13,.10,.18,.19,.21,.21,.66,.16,.17,.20,.22,.50,2.65]
+
+def verdict():
+    source=read('audio/Ma14.wav')
+    out=np.zeros(round(1.8*R))
+    # Take just the two phrases from scene 14. Leave room for the trophy reveal.
+    for start,end,at,level in [(4.425,5.105,.055,.17),(6.115,7.135,.78,.205)]:
+        clip=source[round(start*R):round(end*R)].copy()
+        clip*=level/np.percentile(rms(clip),90)
+        clip[:480]*=np.linspace(0,1,480)
+        clip[-960:]*=np.linspace(1,0,960)
+        i=round(at*R)
+        out[i:i+len(clip)]=clip
+    return out
+
 def mix():
     g=read('audio/GRoast05.wav')
     parts=[]; cues=[]; t=0
     for i,((p,duration,en,_),hold) in enumerate(zip(script,gaps,strict=True)):
-        if p=='G':
+        if i==0:
+            z=verdict()
+        elif p=='G':
             start,end=next(cuts)
             z=g[round(start*R):round(end*R)].copy()
             assert max(abs(z[:480]).max(),abs(z[-480:]).max())<.015,i
@@ -44,10 +60,10 @@ def mix():
         clip=np.interp(np.arange(0,len(clip),speed),np.arange(len(clip)),clip)
         i=round(at*R)
         a[i:i+len(clip)]+=gain*clip
-    for at in (.10,41.09):
-        play(at,.18,.75,1.45,.68)
-    for i in (0,2,3,4,9,13,14):
-        play(cues[i][0]+(.77 if i==0 else 0),5.07,5.8,.63,1.12 if i%2 else .88)
+    play(.10,.18,.75,.50,.68)
+    play(41.09,.18,.75,1.45,.68)
+    for i in (2,3,4,9,13,14):
+        play(cues[i][0],5.07,5.8,.63,1.12 if i%2 else .88)
     for at in (22.36,30.52):
         play(at,2.07,3.55,.46)
         play(at+1.08,5.07,5.8,.72)
@@ -79,7 +95,7 @@ def ramp(t):
     u=max(0,min(t,1))
     return u*u*(3-2*u)
 
-def judge(t,j,dt,rem,im):
+def judge(t,j,dt,rem,im,amp):
     # Gemini switches from announcing Claude to facing the challenger.
     face=1-2*ramp((t-1.60)/.34)
     active=script[j][0]=='M'
@@ -123,19 +139,22 @@ def judge(t,j,dt,rem,im):
         slope=-6 if caught else (7 if j in (2,3,9) else 2*side)
         line(u-side*13,y+9+slope,u+side*12,y+9-slope,darkink,6)
     if caught:line(x-13,y+52,x+13,y+52,darkink,5)
-    elif j==0 and dt<1.64:oval(x,y+50,14,11,darkink);oval(x,y+54,8,4,'fb6399')
+    elif amp>.07:
+        oval(x,y+49,13+5*amp,4+11*amp,darkink)
+        line(x-8,y+48-8*amp,x+8,y+48-8*amp,paper,3)
+        if amp>.45:oval(x,y+54,8,3,'fb6399')
     else:cv.ellipse(im,pt(x,y+45),(18,10),-12,5,164,stage['c'](darkink),5,cv.LINE_AA)
 
 def paint(t,j,dt,rem,p,amp,shot_gpt=False):
     im=B.copy()
     im[:186]=(34,17,25)
     stage['im']=im
-    judge(t,j,dt,rem,im)
+    judge(t,j,dt,rem,im,amp if p=='M' else 0)
     mood='sheepish' if j in (3,4) else ('smug' if j in (7,8,12) else None)
     if t>=40.05:
         actor(0,2.1,1,1,1,False,0,'stunned')
     else:
-        actor(0,t+.25,j,dt+.1,rem,p=='G',amp,mood)
+        actor(0,t+.25,j,dt+.1,rem,p=='G',amp if p=='G' else 0,mood)
     laughing=24.00<t<25.38
     # Give Claude the cup on the verdict, then lift it for a kiss.
     kiss=ramp((t-40.92)/.44)*(1-ramp((t-42.04)/.48))
